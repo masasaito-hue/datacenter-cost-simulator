@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIデータセンター建設コスト試算</title>
+<meta name="claude:search" content="AIデータセンターの規模（MW）・立地・NVIDIA GPUを選ぶと、建設費・GPU費・電気代・必要GPU台数と、学習・推論で何ができるかを試算するシミュレーター。日本の事例カードとGPU価格表つき。データセンター投資の概算ツール。">
 <meta name="description" content="AIデータセンターの規模（MW）・立地・NVIDIA GPUを選ぶと、建設費・GPU費・電気代・必要GPU台数・推論で何人に届くかを試算できる無料シミュレーター。日本の事例つき。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AIデータセンター建設コスト試算">
@@ -134,7 +135,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <body>
 <div class="wrap">
   <header>
-    <div class="asof">価格基準日 2026-10-30 ／ 公開推計の中央値 ／ 同日ファクトチェック済み</div>
+    <div class="asof">価格基準日 2026-12-12 ／ 公開推計の中央付近の値（Vera Rubinは大手クラウド向け推計）</div>
     <h1>AIデータセンター建設コスト試算</h1>
     <p class="lead">「100MWのデータセンター」と聞いたとき、建物と設備にいくら、GPUにいくらかかり、その計算力で何ができるのかを試算します。規模・立地・GPUを選ぶと、総額・必要なGPU台数・電気代・できることの目安がすぐ変わります。</p>
   </header>
@@ -174,7 +175,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       </div>
       <div class="field">
         <label class="label" for="fx">為替（円／ドル）</label>
-        <input id="fx" class="small-in num" type="number" min="50" max="400" step="1" value="158">
+        <input id="fx" class="small-in num" type="number" min="50" max="400" step="1" value="161">
       </div>
     </div>
 
@@ -257,8 +258,8 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </section>
 
   <section class="section">
-    <h2>NVIDIA GPUの価格（2026年10月時点の推計）</h2>
-    <p class="lead">データセンター向けGPUは定価が公表されておらず、サーバーやラック単位で取引されます。下の価格は公開されている推計・販売価格の中央付近を取り、GPU1基あたりに割り戻したものです。行をクリックすると上の試算に反映されます。</p>
+    <h2>NVIDIA GPUの価格（2026年12月時点の推計）</h2>
+    <p class="lead">データセンター向けGPUは定価が公表されておらず、サーバーやラック単位で取引されます。下の価格は公開されている推計・販売価格の中央付近（Vera Rubinのみ大手クラウド向けの推計）を取り、GPU1基あたりに割り戻したものです。行をクリックすると上の試算に反映されます。</p>
     <div class="tbl">
       <table>
         <thead><tr>
@@ -298,21 +299,25 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
           <li><a href="https://www.datacentres.com/news/data-centre-construction-costs-11m-per-mw" target="_blank" rel="noopener">JLL 2026見通し：建設費 1MWあたり1,130万ドル（2020年は770万ドル）</a></li>
           <li><a href="https://www.theenergymag.com/news/2026-05-29/core-scientific-ai-construction-cost" target="_blank" rel="noopener">Core Scientific CEO：AI向けは1MWあたり1,200万ドルに接近</a></li>
           <li><a href="https://axis-intelligence.com/ai-data-center-cost-per-mw/" target="_blank" rel="noopener">AI向け（GPU込み）は1MWあたり3,000万〜4,500万ドル</a></li>
-          <li><a href="https://theedgemalaysia.com/node/798258" target="_blank" rel="noopener">Cushman &amp; Wakefield：マレーシアは1MWあたり960万〜1,200万ドル</a></li>
-          <li><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/" target="_blank" rel="noopener">GB300 NVL72 ラック価格の推計</a> ／ <a href="https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost" target="_blank" rel="noopener">NVL72の原価分析</a></li>
-          <li><a href="https://www.digitalcitizen.life/nvidias-vera-rubin-ai-rack-may-cost-7-8-million-as-memory-prices-surge/" target="_blank" rel="noopener">Vera Rubin NVL72 は1ラック最大780万ドルの報道</a></li>
-          <li><a href="https://www.amcompute.com/gpu-server-values/b300" target="_blank" rel="noopener">American Compute：HGX B300 新品 40万〜52万ドル（2026年10月）</a></li>
+          <li><a href="https://theedgemalaysia.com/node/798258" target="_blank" rel="noopener">Cushman &amp; Wakefield：マレーシアは1MWあたり中位960万ドル・上位1,200万ドル</a></li>
+          <li><a href="https://gatewellusa.com/ai-compute/p/nvidia-gb300-nvl72" target="_blank" rel="noopener">GB300 NVL72 販売店の表示価格 450万ドルから</a> ／ <a href="https://www.ancapex.io/gb300-nvl72-price" target="_blank" rel="noopener">430万〜500万ドル、設置込み800万〜860万ドル</a> ／ <a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/" target="_blank" rel="noopener">GB200・GB300の推計比較</a> ／ <a href="https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost" target="_blank" rel="noopener">NVL72の原価分析</a></li>
+          <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece" target="_blank" rel="noopener">Morgan Stanley：Vera Rubin NVL72 約780万ドル、GB300 NVL72 約400万ドル（2026年5月）</a> ／ <a href="https://thebriefscript.com/nvidia-rubin/" target="_blank" rel="noopener">Bernstein：Vera Rubin 約910万ドル</a></li>
+          <li><a href="https://www.amcompute.com/gpu-server-values/b300" target="_blank" rel="noopener">American Compute：HGX B300 新品 40万〜45万ドル</a> ／ <a href="https://www.amcompute.com/gpu-server-values/b200" target="_blank" rel="noopener">HGX B200 新品 36万〜47万ドル（いずれも2026年10月）</a></li>
           <li><a href="https://www.amcompute.com/gpu-server-values/h100" target="_blank" rel="noopener">American Compute：HGX H100 中古 約19.5万ドル</a> ／ <a href="https://cloudzero.com/blog/h100-gpu-cost/" target="_blank" rel="noopener">H100 新品 約28.5万ドル</a></li>
-          <li><a href="https://intuitionlabs.ai/articles/nvidia-ai-gpu-pricing-guide" target="_blank" rel="noopener">H200 8基ボード 約31.5万ドル</a></li>
+          <li><a href="https://www.amcompute.com/gpu-server-values/h200" target="_blank" rel="noopener">American Compute：HGX H200 新品 約34万ドル・中古 約35万ドル</a></li>
           <li><a href="https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/" target="_blank" rel="noopener">Turner &amp; Townsend 2026-27：東京 18.28ドル/W、大阪 17.15ドル/W（世界1・2位）</a></li>
           <li><a href="https://www.coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition" target="_blank" rel="noopener">CoreWeave：Vera Rubin NVL72 の提供開始（2026年9月30日）</a></li>
           <li><a href="https://www.vktr.com/ai-market/nvidia-tells-microsoft-google-oracle-that-ai-server-prices-are-going-up-more-than-15/" target="_blank" rel="noopener">NVIDIA AIサーバー15%超の値上げ報道</a></li>
           <li><a href="https://blog.google/innovation-and-ai/sundar-pichai-io-2026/" target="_blank" rel="noopener">Google I/O 2026：月3.2千兆トークンを処理</a></li>
           <li><a href="https://monoist.itmedia.co.jp/mn/articles/2504/10/news016.html" target="_blank" rel="noopener">ABCI 3.0：H200 6,128基、事業費 約350億円</a> ／ <a href="https://atmarkit.itmedia.co.jp/ait/articles/2510/22/news093.html" target="_blank" rel="noopener">さくらインターネットのB200導入</a></li>
-          <li><a href="https://www.softbank.jp/corp/set/data/ir/documents/presentations/fy2025/investors/pdf/sbkk_investors_presentation_20260511.pdf" target="_blank" rel="noopener">ソフトバンク 投資家向け説明会資料（2026年5月11日）：堺140MW・苫小牧50MW規模・投資額</a> ／ <a href="https://k-tai.watch.impress.co.jp/docs/news/2107720.html" target="_blank" rel="noopener">110エクサFLOPS基盤は2027年度完成（ケータイWatch）</a></li>
-          <li><a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand" target="_blank" rel="noopener">Epoch AI：Stargate 各拠点の進捗</a></li>
+          <li><a href="https://www.softbank.jp/corp/set/data/ir/documents/presentations/fy2025/investors/pdf/sbkk_investors_presentation_20260511.pdf" target="_blank" rel="noopener">ソフトバンク 投資家向け説明会資料（2026年5月11日）：堺140MW・苫小牧50MW規模・投資額</a> ／ <a href="https://k-tai.watch.impress.co.jp/docs/news/2107720.html" target="_blank" rel="noopener">110エクサFLOPS基盤は2027年度完成（ケータイWatch、2026年5月時点の報道）</a></li>
+          <li><a href="https://www.softbank.jp/corp/ir/documents/presentations/fy2026/q2_investors_qa/" target="_blank" rel="noopener">ソフトバンク 投資家向け説明会 主な質疑応答（2026年11月9日）：苫小牧は2027年度に10MWから収益化、堺はその約1年後</a> ／ <a href="https://www.softbank.jp/sbnews/entry/20261130_01" target="_blank" rel="noopener">来春開業の苫小牧（2026年11月30日）</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027" target="_blank" rel="noopener">NVIDIA 2027年度第3四半期決算（2026年11月17日）：Vera Rubin NVL72 出荷</a></li>
+          <li><a href="https://www.oanda.jp/lab-education/market_news/fomc-dec-2026-review/" target="_blank" rel="noopener">為替：12月のFOMC後に1ドル161円前後（OANDA、2026年12月10日）</a></li>
+          <li><a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand" target="_blank" rel="noopener">Epoch AI：Stargate 各拠点の進捗</a> ／ <a href="https://americanbuildout.com/stargate-abilene/" target="_blank" rel="noopener">アビリーンは8棟中6棟を引き渡し（Oracle、2026年9月）</a></li>
           <li><a href="https://www.softbank.jp/corp/news/press/sbkk/2025/20250314_01" target="_blank" rel="noopener">ソフトバンク：堺工場の取得（約150MW→250MW超）</a> ／ <a href="https://www.softbank.jp/business/service/platform/datacenter/tomakomai" target="_blank" rel="noopener">苫小牧AIデータセンター</a> ／ <a href="https://www.nikkan.co.jp/articles/view/00691760" target="_blank" rel="noopener">苫小牧 総事業費650億円超</a></li>
-          <li><a href="https://businessnetwork.jp/article/32667/" target="_blank" rel="noopener">KDDI 大阪堺データセンター稼働</a> ／ <a href="https://toyokeizai.net/articles/-/931689" target="_blank" rel="noopener">受電最大50MW（東洋経済）</a></li>
+          <li><a href="https://businessnetwork.jp/article/32667/" target="_blank" rel="noopener">KDDI 大阪堺データセンター稼働</a> ／ <a href="https://toyokeizai.net/articles/-/931689" target="_blank" rel="noopener">受電最大50MW（東洋経済）</a> ／ <a href="https://cloud.watch.impress.co.jp/docs/news/2004286.html" target="_blank" rel="noopener">土地・建物の取得100億円</a></li>
+          <li><a href="https://kyodonewsprwire.jp/release/202512191373" target="_blank" rel="noopener">南砺市・GigaStream富山：合計3.1GWの開発計画（2025年12月19日）</a></li>
           <li><a href="https://www.businessinsider.jp/article/297882/" target="_blank" rel="noopener">さくらインターネット 石狩のGPU整備計画</a></li>
           <li><a href="https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time" target="_blank" rel="noopener">RTX PRO 6000 Blackwell 13,250ドルへ値上げ</a> ／ <a href="https://letsdatascience.com/news/nvidia-raises-rtx-pro-6000-blackwell-price-again-6d1ae9ff" target="_blank" rel="noopener">さらに16,000ドルへ</a></li>
         </ul>
@@ -320,23 +325,23 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     </div>
   </section>
 
-  <p class="notice"><strong>ご利用にあたって</strong>　本ツールは、公開されている推計値・報道・企業資料をもとにした概算です。実際の費用は、土地・電力契約・調達条件・為替などで大きく変わります。投資判断や見積りの代わりにはなりません。数値は価格基準日（2026年10月30日）時点のもので、その後の価格改定は反映されていません。</p>
+  <p class="notice"><strong>ご利用にあたって</strong>　本ツールは、公開されている推計値・報道・企業資料をもとにした概算です。実際の費用は、土地・電力契約・調達条件・為替などで大きく変わります。投資判断や見積りの代わりにはなりません。数値は価格基準日（2026年12月12日）時点で入手できた公開情報によるもので、その後の価格改定は反映されていません。</p>
 
   <footer class="site-foot">
     <span>作成：<a href="https://questvision.co.jp/" target="_blank" rel="noopener">株式会社Quest Vision</a></span>
-    <span>最終更新 2026-10-30</span>
+    <span>最終更新 2026-12-12</span>
   </footer>
 </div>
 
 <script>
 // GPU：price＝1基あたりのサーバー込み価格(USD)、unit＝取引単位の価格表記、kw＝システム全体の1基あたり電力、fp8＝密行列FP8性能(PFLOPS)、rel＝H100＝1の総合目安
 const GPUS = [
-  {id:"rubin", name:"Vera Rubin NVL72", gen:"Rubin ／ 2026年9月〜出荷開始", price:97000, unitTxt:"1ラック(72基) 約700万ドル", unitRange:"500万〜900万ドル", mem:"288GB HBM4", kw:2.8, fp8:16, rel:10, est:true, use:"次世代フロンティアモデルの学習と大規模推論。CoreWeaveが9月末に提供開始。HBM4の高騰で値上がり傾向"},
-  {id:"gb300", name:"GB300 NVL72", gen:"Blackwell Ultra ／ 2025年後半〜", price:62500, unitTxt:"1ラック(72基) 約450万ドル", unitRange:"400万〜650万ドル（設置・ネットワーク込みは800万ドル超）", mem:"288GB HBM3e", kw:1.95, fp8:5, rel:3.6, est:false, use:"いまの主力。ギガワット級AI工場、フロンティアモデルの学習・推論。2027年納品分は15〜17%値上げとの報道"},
-  {id:"gb200", name:"GB200 NVL72", gen:"Blackwell ／ 2025年〜", price:47000, unitTxt:"1ラック(72基) 約340万ドル", unitRange:"300万〜390万ドル", mem:"186GB HBM3e", kw:1.8, fp8:5, rel:3, est:true, use:"GB300の前世代ラック。国内ではKDDI堺などが導入"},
-  {id:"b300", name:"HGX B300", gen:"Blackwell Ultra ／ 2025年後半〜", price:53000, unitTxt:"8基サーバー 約42.5万ドル", unitRange:"大口40万〜45万、1台なら49万〜52万ドル", mem:"288GB HBM3e", kw:1.8, fp8:4.5, rel:3.2, est:false, use:"空冷でも組める8基サーバー。企業・クラウドの学習と推論"},
-  {id:"b200", name:"HGX B200", gen:"Blackwell ／ 2025年〜", price:47500, unitTxt:"8基サーバー 約38万ドル", unitRange:"30万〜40万ドル", mem:"180GB HBM3e", kw:1.8, fp8:4.5, rel:2.5, est:true, use:"Blackwell初代。B300への移行で値下がり中"},
-  {id:"h200", name:"HGX H200", gen:"Hopper ／ 2024年〜", price:39000, unitTxt:"8基サーバー 約31.5万ドル", unitRange:"28万〜33万ドル", mem:"141GB HBM3e", kw:1.28, fp8:1.98, rel:1.4, est:false, use:"H100のメモリ増強版。推論用として根強い需要"},
+  {id:"rubin", name:"Vera Rubin NVL72", gen:"Rubin ／ 2026年後半〜出荷、量産拡大中", price:108300, unitTxt:"1ラック(72基) 約780万ドル", unitRange:"大手クラウド向けの推計780万ドル（Morgan Stanley）を採用。Bernsteinは約910万ドル。一般企業はさらに高い見込み", mem:"288GB HBM4", kw:2.8, fp8:16, rel:10, est:true, use:"次世代フロンティアモデルの学習と大規模推論。CoreWeave・Google Cloud・Azure・OCI・Nebiusで稼働（NVIDIA 11月決算）。2027年初めの納品分から15%超の値上げとの報道"},
+  {id:"gb300", name:"GB300 NVL72", gen:"Blackwell Ultra ／ 2025年後半〜", price:62500, unitTxt:"1ラック(72基) 約450万ドル", unitRange:"370万〜500万ドルの推計が中心（600万〜650万ドルの報道も。設置・ネットワーク込みは570万〜860万ドル）", mem:"288GB HBM3e", kw:1.95, fp8:5, rel:3.6, est:false, use:"いまの主力。ギガワット級AI工場、フロンティアモデルの学習・推論。2027年初めの納品分から15%超の値上げとの報道"},
+  {id:"gb200", name:"GB200 NVL72", gen:"Blackwell ／ 2025年〜", price:43100, unitTxt:"1ラック(72基) 約310万ドル", unitRange:"280万〜340万ドル（ネットワークなど込みは約390万ドルとの推計）", mem:"186GB HBM3e", kw:1.8, fp8:5, rel:3, est:true, use:"GB300の前世代ラック。国内ではKDDI堺などが導入"},
+  {id:"b300", name:"HGX B300", gen:"Blackwell Ultra ／ 2025年後半〜", price:53000, unitTxt:"8基サーバー 約42.5万ドル", unitRange:"40万〜45万ドル", mem:"288GB HBM3e", kw:1.8, fp8:4.5, rel:3.2, est:false, use:"空冷でも組める8基サーバー。企業・クラウドの学習と推論"},
+  {id:"b200", name:"HGX B200", gen:"Blackwell ／ 2025年〜", price:51900, unitTxt:"8基サーバー 約41.5万ドル", unitRange:"36万〜47万ドル", mem:"180GB HBM3e", kw:1.8, fp8:4.5, rel:2.5, est:false, use:"Blackwell初代の8基サーバー。B300との価格差は小さい"},
+  {id:"h200", name:"HGX H200", gen:"Hopper ／ 2024年〜", price:42500, unitTxt:"8基サーバー 約34万ドル", unitRange:"新品 約34万ドル、中古 約35万ドル（新品の供給が細く、中古が新品並み）", mem:"141GB HBM3e", kw:1.28, fp8:1.98, rel:1.4, est:false, use:"H100のメモリ増強版。推論用として根強い需要"},
   {id:"h100", name:"HGX H100", gen:"Hopper ／ 2022年〜", price:35600, unitTxt:"8基サーバー 新品 約28.5万ドル", unitRange:"中古 約19.5万ドル", mem:"80GB HBM3", kw:1.28, fp8:1.98, rel:1, est:false, use:"生成AIブームの立役者。いまは中古・クラウドで安く使える基準機"},
   {id:"rtx", name:"RTX PRO 6000 Blackwell", gen:"Blackwell ／ 2025年〜", price:21000, unitTxt:"カード単体 約1.6万ドル", unitRange:"NVIDIA直販価格。発売時は8,565ドル", mem:"96GB GDDR7", kw:0.7, fp8:1.0, rel:0.6, est:true, use:"空冷の普通のサーバーに入る。社内AI・画像生成・小規模推論"},
 ];
@@ -356,21 +361,21 @@ const COMPUTE_SHARE = 0.85, NET_RATE = 0.15, LOAD = 0.8, MFU = 0.35, HOME_KW = 0
 const TIERS = [
   {min:0, max:1e3, title:"社内AI・研究室", desc:"自社データでの微調整、社内向けチャットや文書検索、数千人規模への推論サービス。ゼロからの大規模言語モデル学習はまだ厳しい規模です。", ex:"例：大学研究室、企業の社内GPUクラスター（1MW前後）", jp:"国内：大学・企業の研究用GPUサーバー群"},
   {min:1e3, max:1e4, title:"国の研究拠点・AIスタートアップ", desc:"数百億パラメータ級のモデルをゼロから学習できます。国産LLMの開発や、業界特化モデルの提供が現実的になります。", ex:"例：国の研究用スーパーコンピューター、国産LLMを開発するスタートアップ", jp:"国内：産総研 ABCI 3.0（H200 6,128基）、さくらインターネット 石狩（H100・H200・B200 約5,000基超）"},
-  {min:1e4, max:1e5, title:"フロンティアモデルの学習", desc:"GPT-4級のモデルを数か月で学習できます。数百万〜数千万人規模のAIサービスも支えられます。", ex:"例：Meta Llama 3.1 405B（H100 1.6万基で学習）、xAI Colossus 初期（H100 10万基、約150MW）", jp:"国内：KDDI 大阪堺（最大50MW、GB200 NVL72）、ソフトバンク 苫小牧（当初約50MW）"},
-  {min:1e5, max:1e6, title:"ギガワット級AI工場", desc:"次世代フロンティアモデルを学習しながら、世界規模の推論を同時にこなす規模。原子力発電所1基分前後の電力を使います。", ex:"例：OpenAI Stargate テキサス州アビリーン（約1.2GW、2026年末完成目標。2GWへの拡張は中止）、xAI Colossus 2", jp:"国内：ソフトバンク 堺（140MW→将来250MW超）、ソフトバンク 苫小牧の将来計画（300MW超）"},
-  {min:1e6, max:Infinity, title:"国家プロジェクト級", desc:"一企業の枠を超え、電力網や発電所の新設とセットで進む規模。投資額は数十兆円に達します。", ex:"例：Meta Hyperion（最大5GW計画）、Stargate 全体（10GW計画）", jp:"国内：この規模の計画はまだ公表されていません"},
+  {min:1e4, max:1e5, title:"フロンティアモデルの学習", desc:"GPT-4級のモデルを数か月で学習できます。数百万〜数千万人規模のAIサービスも支えられます。", ex:"例：Meta Llama 3.1 405B（H100 1.6万基で学習）、xAI Colossus 初期（H100 10万基、約150MW）", jp:"国内：KDDI 大阪堺（受電最大50MWとの報道。GPU台数は非公表）、ソフトバンク 苫小牧（50MW対応の建物。2027年度に10MWから）"},
+  {min:1e5, max:1e6, title:"ギガワット級AI工場", desc:"次世代フロンティアモデルを学習しながら、世界規模の推論を同時にこなす規模。原子力発電所1基分前後の電力を使います。", ex:"例：OpenAI Stargate テキサス州アビリーン（約1.2GW計画。2026年9月時点で8棟中6棟を引き渡し。追加拡張は見送りとの報道）、xAI Colossus 2", jp:"国内：ソフトバンク 堺（140MW→将来250MW超）、ソフトバンク 苫小牧の将来計画（300MW超）"},
+  {min:1e6, max:Infinity, title:"国家プロジェクト級", desc:"一企業の枠を超え、電力網や発電所の新設とセットで進む規模。投資額は数十兆円に達します。", ex:"例：Meta Hyperion（最大5GW計画）、Stargate 全体（10GW計画）", jp:"国内：富山県南砺市「南砺キャンパス」（合計3.1GWの用地開発計画。第1フェーズは400MW相当。2025年12月発表）"},
 ];
 // 日本の事例：mw＝受電容量ベースで試算に入れる値。公表値は各社発表・報道ベース
 const JP_CASES = [
-  {name:"ソフトバンク 堺AIデータセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 140MW（110エクサFLOPSのAI計算基盤に必要な容量）→ 将来250MW超", gpu:"非公表", money:"土地・建物の取得 約1,000億円。北海道と堺のAIデータセンター投資の公表額は計1,350億円（補助金控除後）", when:"当初は2026年中の稼働目標。2026年5月の中期計画には稼働時期の明記なし（110エクサFLOPS基盤は2027年度完成と報道）", mw:140, g:"gb300"},
-  {name:"ソフトバンク 苫小牧AIデータセンター", place:"北海道苫小牧市", scale:"データホール棟 最大50MW規模 → 将来300MW超", gpu:"非公表", money:"総事業費650億円超（国の補助 最大300億円、2023年発表時点）", when:"2026年度の開業予定（10月時点で開業発表なし）", mw:50, g:"gb300"},
-  {name:"KDDI 大阪堺データセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 最大50MW（報道）", gpu:"GB200 NVL72 など、直接液冷", money:"非公表", when:"2026年1月 稼働", mw:50, g:"gb200"},
+  {name:"ソフトバンク 堺AIデータセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 140MW（110エクサFLOPSのAI計算基盤に必要な容量）→ 将来250MW超", gpu:"非公表", money:"土地・建物の取得 約1,000億円。北海道と堺のAIデータセンター投資の公表額は計1,350億円（2026年3月までの公表分、補助金控除後）", when:"収益化は苫小牧の約1年後の見込み（2026年11月の投資家説明会）。2026年度のAI関連投資1,600億円の大半が堺向け", mw:140, g:"gb300"},
+  {name:"ソフトバンク 苫小牧AIデータセンター", place:"北海道苫小牧市", scale:"データホール棟 最大50MW規模 → 将来300MW超", gpu:"非公表", money:"総事業費650億円超（2023年11月の発表時点。当時の計画は受電10MW。国の補助300億円）", when:"2026年度中（2027年春）の開業予定。2027年度に10MWから収益化し、順次拡張（2026年11月の投資家説明会）", mw:50, g:"gb300"},
+  {name:"KDDI 大阪堺データセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 最大50MW（報道）", gpu:"GB200 NVL72 など、直接液冷", money:"土地・建物の取得 100億円。設備・GPUを含む総額は非公表", when:"2026年1月 稼働", mw:50, g:"gb200"},
   {name:"産総研 ABCI 3.0", place:"千葉県柏市", scale:"H200 6,128基（電力はGPU数から逆算 約11MW）", gpu:"H200（8基×766台）", money:"事業費 約350億円（初期費用と初年度保守、既存の建屋を利用）", when:"2025年1月 一般提供開始", mw:11, g:"h200"},
   {name:"さくらインターネット 石狩データセンター", place:"北海道石狩市", scale:"H100・H200・B200 合計 約5,000基超 → 2027年度末までにさらに拡大", gpu:"H100、H200、B200", money:"GPU基盤に2027年度末までで約1,000億円（国の助成あり）", when:"2024年〜順次稼働", mw:10, g:"h200"},
 ];
 
 const $ = id => document.getElementById(id);
-const state = {mw:100, basis:"it", region:"us", ftype:"ai", gpu:"gb300", fx:158, model:"frontier", tokPrice:2};
+const state = {mw:100, basis:"it", region:"us", ftype:"ai", gpu:"gb300", fx:161, model:"frontier", tokPrice:2};
 // 推論：H100 1基が中型(700億級)モデルで出せるトークン/秒、モデル規模による倍率
 const H100_TPS = 2500, INF_LOAD = 0.6, STREAM_TPS = 50, CHAT_TOK = 5e4, AGENT_TOK = 1e6, GOOGLE_MONTH = 3.2e15;
 const MODEL_F = {small:6, mid:1, frontier:0.3};
@@ -427,7 +432,7 @@ function render(){
   $("l2").textContent = fmtJ(c.gpuCost); $("l2s").textContent = fmtU(c.gpuCost)+" ・ "+Math.round(c.gpuCost/c.total*100)+"%";
   $("l3").textContent = fmtJ(c.net); $("l3s").textContent = fmtU(c.net)+" ・ "+Math.round(c.net/c.total*100)+"%";
   $("kGpu").textContent = fmtN(c.count)+"基";
-  $("kGpuS").textContent = c.g.name+(c.g.id==="gb300"||c.g.id==="rubin" ? "（"+fmtN(Math.ceil(c.count/72))+"ラック）" : "（"+fmtN(Math.ceil(c.count/8))+"台）");
+  $("kGpuS").textContent = c.g.name+(["gb300","gb200","rubin"].includes(c.g.id) ? "（"+fmtN(Math.ceil(c.count/72))+"ラック）" : "（"+fmtN(Math.ceil(c.count/8))+"台）");
   $("kH100").textContent = fmtN(c.h100)+"基分";
   $("kPerMw").textContent = fmtJ(c.total/c.itMW);
   $("kGrid").textContent = fmtMW(c.gridMW);
