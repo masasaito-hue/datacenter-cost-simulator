@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIデータセンター建設コスト試算</title>
-<meta name="claude:search" content="AIデータセンターの規模（MW）・立地・NVIDIA GPUを選ぶと、建設費・GPU費・電気代・必要GPU台数と、学習・推論で何ができるかを試算するシミュレーター。日本の事例カードとGPU価格表つき。データセンター投資の概算ツール。">
+<meta name="claude:search" content="AIデータセンターの規模（MW）・立地・NVIDIA GPUを選ぶと、建設費・GPU費・電気代・必要GPU台数と、学習・推論で何ができるかを試算するシミュレーター。日本の事例カードとGPU価格表つき。日本語と英語を切り替えられる。AI data center cost simulator in Japanese and English.">
 <meta name="description" content="AIデータセンターの規模（MW）・立地・NVIDIA GPUを選ぶと、建設費・GPU費・電気代・必要GPU台数・推論で何人に届くかを試算できる無料シミュレーター。日本の事例つき。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AIデータセンター建設コスト試算">
-<meta property="og:description" content="規模・立地・GPUを選ぶだけで、AIデータセンターの総額とできることの目安がわかる無料シミュレーター。">
+<meta property="og:title" content="AIデータセンター建設コスト試算 | AI Data Center Cost Simulator">
+<meta property="og:description" content="規模・立地・GPUを選ぶだけで、AIデータセンターの総額とできることの目安がわかる無料シミュレーター。Free simulator: estimate the cost and capability of an AI data center by size, location and GPU. Japanese / English.">
 <meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5fa8'/%3E%3Crect x='7' y='17' width='4' height='8' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%23fff'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23f0b44c'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -45,6 +46,12 @@ h3{font-size:16px;font-weight:700}
 p{margin:0}
 .lead{color:var(--muted);max-width:68ch}
 .asof{display:inline-block;font-family:var(--f-mono);font-size:12px;color:var(--amber);background:var(--amber-soft);padding:2px 8px;border-radius:4px;margin-bottom:8px;letter-spacing:.04em}
+.head-top{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:8px}
+.head-top .asof{margin-bottom:0}
+.lang{display:grid;grid-template-columns:1fr 1fr;margin-left:auto;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.lang button{font:inherit;font-size:14px;min-height:44px;min-width:84px;padding:0 14px;border:none;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--panel);font-weight:700}
+.lang button:focus-visible{outline-offset:-3px}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -135,46 +142,52 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <body>
 <div class="wrap">
   <header>
-    <div class="asof">価格基準日 2026-12-12 ／ 公開推計の中央付近の値（Vera Rubinは大手クラウド向け推計）</div>
-    <h1>AIデータセンター建設コスト試算</h1>
-    <p class="lead">「100MWのデータセンター」と聞いたとき、建物と設備にいくら、GPUにいくらかかり、その計算力で何ができるのかを試算します。規模・立地・GPUを選ぶと、総額・必要なGPU台数・電気代・できることの目安がすぐ変わります。</p>
+    <div class="head-top">
+      <div class="asof" data-en="Prices as of 2026-12-12 / Near the midpoint of public estimates (Vera Rubin: estimate for large cloud buyers)">価格基準日 2026-12-12 ／ 公開推計の中央付近の値（Vera Rubinは大手クラウド向け推計）</div>
+      <div class="lang" id="lang" role="group" aria-label="言語 / Language">
+        <button type="button" data-v="ja" lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" data-v="en" lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-en="AI Data Center Cost Simulator">AIデータセンター建設コスト試算</h1>
+    <p class="lead" data-en="What does a “100 MW data center” actually cost? This tool estimates how much goes into the building and equipment, how much into GPUs, and what that computing power can do. Choose a size, location and GPU, and the total cost, GPU count, electricity bill and capability update instantly.">「100MWのデータセンター」と聞いたとき、建物と設備にいくら、GPUにいくらかかり、その計算力で何ができるのかを試算します。規模・立地・GPUを選ぶと、総額・必要なGPU台数・電気代・できることの目安がすぐ変わります。</p>
   </header>
 
   <div class="grid">
     <!-- 操作盤 -->
-    <div class="panel" aria-label="条件">
+    <div class="panel" aria-label="条件" data-en-label="Inputs">
       <div class="field">
-        <label class="label" for="mw">規模（メガワット）</label>
+        <label class="label" for="mw" data-en="Size (megawatts)">規模（メガワット）</label>
         <div class="mwrow"><input id="mw" type="number" min="1" max="10000" step="1" value="100"><span>MW</span></div>
-        <input id="mwRange" type="range" min="0" max="1000" step="1" aria-label="規模スライダー">
+        <input id="mwRange" type="range" min="0" max="1000" step="1" aria-label="規模スライダー" data-en-label="Size slider">
         <div class="chips" id="presets"></div>
       </div>
       <div class="field">
-        <span class="label">そのMWは何の数字？</span>
+        <span class="label" data-en="What does that MW figure measure?">そのMWは何の数字？</span>
         <div class="seg" id="mwBasis">
-          <button type="button" data-v="it" aria-pressed="true">IT容量（サーバー用）</button>
-          <button type="button" data-v="grid" aria-pressed="false">受電容量（施設全体）</button>
+          <button type="button" data-v="it" aria-pressed="true" data-en="IT capacity (servers)">IT容量（サーバー用）</button>
+          <button type="button" data-v="grid" aria-pressed="false" data-en="Grid capacity (whole site)">受電容量（施設全体）</button>
         </div>
-        <span class="hint">報道の「◯MW」は多くがIT容量。受電はそこに冷却などが上乗せされます（PUE倍）。</span>
+        <span class="hint" data-en="Most MW figures in news reports refer to IT capacity. Grid capacity adds cooling and other overhead on top (IT × PUE).">報道の「◯MW」は多くがIT容量。受電はそこに冷却などが上乗せされます（PUE倍）。</span>
       </div>
       <div class="field">
-        <label class="label" for="region">立地</label>
+        <label class="label" for="region" data-en="Location">立地</label>
         <select id="region"></select>
       </div>
       <div class="field">
-        <span class="label">建屋のタイプ</span>
+        <span class="label" data-en="Building type">建屋のタイプ</span>
         <div class="seg" id="ftype">
-          <button type="button" data-v="ai" aria-pressed="true">AI向け（液冷）</button>
-          <button type="button" data-v="std" aria-pressed="false">従来型（空冷）</button>
+          <button type="button" data-v="ai" aria-pressed="true" data-en="AI (liquid-cooled)">AI向け（液冷）</button>
+          <button type="button" data-v="std" aria-pressed="false" data-en="Conventional (air-cooled)">従来型（空冷）</button>
         </div>
       </div>
       <div class="field">
-        <label class="label" for="gpu">搭載するGPU</label>
+        <label class="label" for="gpu" data-en="GPU">搭載するGPU</label>
         <select id="gpu"></select>
         <span class="hint" id="gpuHint"></span>
       </div>
       <div class="field">
-        <label class="label" for="fx">為替（円／ドル）</label>
+        <label class="label" for="fx" data-en="Exchange rate (yen per US dollar)">為替（円／ドル）</label>
         <input id="fx" class="small-in num" type="number" min="50" max="400" step="1" value="161">
       </div>
     </div>
@@ -183,195 +196,219 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     <div class="results">
       <div class="panel">
         <div class="total">
-          <span class="label">総投資額（建屋・設備＋GPUサーバー＋ネットワーク）</span>
+          <span class="label" data-en="Total investment (building and equipment + GPU servers + network)">総投資額（建屋・設備＋GPUサーバー＋ネットワーク）</span>
           <span class="big num" id="totJ">—</span>
           <span class="usd" id="totU">—</span>
         </div>
-        <div class="bar" id="bar" role="img" aria-label="費用の内訳">
+        <div class="bar" id="bar" role="img" aria-label="費用の内訳" data-en-label="Cost breakdown">
           <div id="b1" style="background:var(--seg1)"></div>
           <div id="b2" style="background:var(--seg2)"></div>
           <div id="b3" style="background:var(--seg3)"></div>
         </div>
         <div class="legend">
-          <div class="item"><span><i class="sw" style="background:var(--seg1)"></i>建屋・電気・冷却設備</span><span class="v" id="l1">—</span><span class="hint" id="l1s"></span></div>
-          <div class="item"><span><i class="sw" style="background:var(--seg2)"></i>GPUサーバー</span><span class="v" id="l2">—</span><span class="hint" id="l2s"></span></div>
-          <div class="item"><span><i class="sw" style="background:var(--seg3)"></i>ネットワーク・ストレージ</span><span class="v" id="l3">—</span><span class="hint" id="l3s"></span></div>
+          <div class="item"><span><i class="sw" style="background:var(--seg1)"></i><span data-en="Building, power and cooling">建屋・電気・冷却設備</span></span><span class="v" id="l1">—</span><span class="hint" id="l1s"></span></div>
+          <div class="item"><span><i class="sw" style="background:var(--seg2)"></i><span data-en="GPU servers">GPUサーバー</span></span><span class="v" id="l2">—</span><span class="hint" id="l2s"></span></div>
+          <div class="item"><span><i class="sw" style="background:var(--seg3)"></i><span data-en="Network and storage">ネットワーク・ストレージ</span></span><span class="v" id="l3">—</span><span class="hint" id="l3s"></span></div>
         </div>
       </div>
 
       <div class="kpis">
-        <div class="kpi"><span class="k">GPUの数</span><span class="v" id="kGpu">—</span><span class="s" id="kGpuS"></span></div>
-        <div class="kpi"><span class="k">H100に換算すると</span><span class="v" id="kH100">—</span><span class="s">H100＝1とした性能目安</span></div>
-        <div class="kpi"><span class="k">1MWあたり総額</span><span class="v" id="kPerMw">—</span><span class="s">IT容量1MWあたり</span></div>
-        <div class="kpi"><span class="k">受電容量</span><span class="v" id="kGrid">—</span><span class="s" id="kGridS"></span></div>
-        <div class="kpi"><span class="k">年間の電気代</span><span class="v" id="kElec">—</span><span class="s" id="kElecS"></span></div>
-        <div class="kpi"><span class="k">一般家庭に換算</span><span class="v" id="kHome">—</span><span class="s">1世帯 平均0.45kWで計算</span></div>
-        <div class="kpi"><span class="k">90日で学習できる計算量</span><span class="v" id="kTrain">—</span><span class="s">GPT-4の学習量との比較</span></div>
-        <div class="kpi"><span class="k">年間の固定費</span><span class="v" id="kYear">—</span><span class="s">GPU5年償却＋電気代</span></div>
+        <div class="kpi"><span class="k" data-en="Number of GPUs">GPUの数</span><span class="v" id="kGpu">—</span><span class="s" id="kGpuS"></span></div>
+        <div class="kpi"><span class="k" data-en="H100 equivalent">H100に換算すると</span><span class="v" id="kH100">—</span><span class="s" data-en="Rough performance, H100 = 1">H100＝1とした性能目安</span></div>
+        <div class="kpi"><span class="k" data-en="Total cost per MW">1MWあたり総額</span><span class="v" id="kPerMw">—</span><span class="s" data-en="Per MW of IT capacity">IT容量1MWあたり</span></div>
+        <div class="kpi"><span class="k" data-en="Grid capacity">受電容量</span><span class="v" id="kGrid">—</span><span class="s" id="kGridS"></span></div>
+        <div class="kpi"><span class="k" data-en="Electricity per year">年間の電気代</span><span class="v" id="kElec">—</span><span class="s" id="kElecS"></span></div>
+        <div class="kpi"><span class="k" data-en="Household equivalent">一般家庭に換算</span><span class="v" id="kHome">—</span><span class="s" data-en="At an average of 0.45 kW per home">1世帯 平均0.45kWで計算</span></div>
+        <div class="kpi"><span class="k" data-en="Training compute in 90 days">90日で学習できる計算量</span><span class="v" id="kTrain">—</span><span class="s" data-en="Compared with training GPT-4">GPT-4の学習量との比較</span></div>
+        <div class="kpi"><span class="k" data-en="Fixed cost per year">年間の固定費</span><span class="v" id="kYear">—</span><span class="s" data-en="GPUs over 5 years + electricity">GPU5年償却＋電気代</span></div>
       </div>
       <p class="note" id="insight"></p>
     </div>
   </div>
 
   <section class="section">
-    <h2>推論に使うと何人に届くか</h2>
-    <p class="lead">学習ではなく、チャットAIやAIエージェントとして「使ってもらう」側にGPUをすべて回した場合の目安です。動かすモデルが大きいほど、同じGPUで処理できる量は減ります。</p>
+    <h2 data-en="How many people could it serve?">推論に使うと何人に届くか</h2>
+    <p class="lead" data-en="This assumes every GPU is used for inference, meaning running chat AI or AI agents for users, rather than for training. The larger the model, the less the same GPUs can process.">学習ではなく、チャットAIやAIエージェントとして「使ってもらう」側にGPUをすべて回した場合の目安です。動かすモデルが大きいほど、同じGPUで処理できる量は減ります。</p>
     <div class="panel">
       <div class="inf-ctrl">
         <div class="field">
-          <span class="label">動かすモデルの大きさ</span>
+          <span class="label" data-en="Model size (parameters)">動かすモデルの大きさ</span>
           <div class="seg seg3" id="model">
-            <button type="button" data-v="small" aria-pressed="false">小型（80億級）</button>
-            <button type="button" data-v="mid" aria-pressed="false">中型（700億級）</button>
-            <button type="button" data-v="frontier" aria-pressed="true">最先端（1兆級）</button>
+            <button type="button" data-v="small" aria-pressed="false" data-en="Small (~8B)">小型（80億級）</button>
+            <button type="button" data-v="mid" aria-pressed="false" data-en="Medium (~70B)">中型（700億級）</button>
+            <button type="button" data-v="frontier" aria-pressed="true" data-en="Frontier (~1T)">最先端（1兆級）</button>
           </div>
         </div>
         <div class="field">
-          <label class="label" for="tokPrice">販売単価（100万トークンあたり・ドル）</label>
+          <label class="label" for="tokPrice" data-en="Selling price (US$ per 1M tokens)">販売単価（100万トークンあたり・ドル）</label>
           <input id="tokPrice" class="small-in num" type="number" min="0.01" max="100" step="0.1" value="2">
         </div>
       </div>
       <div class="kpis">
-        <div class="kpi"><span class="k">処理できる量</span><span class="v" id="iTps">—</span><span class="s">トークン／秒（稼働率60%）</span></div>
-        <div class="kpi"><span class="k">同時に会話できる人数</span><span class="v" id="iConc">—</span><span class="s">1人あたり毎秒50トークンで表示</span></div>
-        <div class="kpi"><span class="k">チャットAIの利用者</span><span class="v" id="iChat">—</span><span class="s">1人1日5万トークン</span></div>
-        <div class="kpi"><span class="k">AIエージェントの利用者</span><span class="v" id="iAgent">—</span><span class="s">1人1日100万トークン</span></div>
-        <div class="kpi"><span class="k">1か月の処理量</span><span class="v" id="iMonth">—</span><span class="s">トークン</span></div>
-        <div class="kpi"><span class="k">Google全体の処理量と比べると</span><span class="v" id="iGoogle">—</span><span class="s">月3.2千兆トークン（2026年5月発表）</span></div>
-        <div class="kpi"><span class="k">APIで売った場合の年間売上</span><span class="v" id="iRev">—</span><span class="s" id="iRevS"></span></div>
-        <div class="kpi"><span class="k">投資回収の目安</span><span class="v" id="iPay">—</span><span class="s">売上÷総投資額（電気代など除く）</span></div>
+        <div class="kpi"><span class="k" data-en="Throughput">処理できる量</span><span class="v" id="iTps">—</span><span class="s" data-en="tokens per second (60% utilization)">トークン／秒（稼働率60%）</span></div>
+        <div class="kpi"><span class="k" data-en="Simultaneous conversations">同時に会話できる人数</span><span class="v" id="iConc">—</span><span class="s" data-en="At 50 tokens per second each">1人あたり毎秒50トークンで表示</span></div>
+        <div class="kpi"><span class="k" data-en="Chat AI users">チャットAIの利用者</span><span class="v" id="iChat">—</span><span class="s" data-en="50,000 tokens per person per day">1人1日5万トークン</span></div>
+        <div class="kpi"><span class="k" data-en="AI agent users">AIエージェントの利用者</span><span class="v" id="iAgent">—</span><span class="s" data-en="1 million tokens per person per day">1人1日100万トークン</span></div>
+        <div class="kpi"><span class="k" data-en="Processed per month">1か月の処理量</span><span class="v" id="iMonth">—</span><span class="s" data-en="tokens">トークン</span></div>
+        <div class="kpi"><span class="k" data-en="Compared with all of Google">Google全体の処理量と比べると</span><span class="v" id="iGoogle">—</span><span class="s" data-en="3.2 quadrillion tokens a month (announced May 2026)">月3.2千兆トークン（2026年5月発表）</span></div>
+        <div class="kpi"><span class="k" data-en="Annual revenue if sold via API">APIで売った場合の年間売上</span><span class="v" id="iRev">—</span><span class="s" id="iRevS"></span></div>
+        <div class="kpi"><span class="k" data-en="Rough payback period">投資回収の目安</span><span class="v" id="iPay">—</span><span class="s" data-en="Total investment ÷ annual revenue (before electricity and other costs)">総投資額÷年間売上（電気代など除く）</span></div>
       </div>
-      <p class="hint">1トークンは日本語でおよそ1文字。H100 1基で中型モデルを動かすと毎秒約2,500トークンを基準に、GPUの性能目安とモデルの大きさで換算しています。チャット1往復は数千トークン、コードを書くAIエージェントは1日に数十万〜数百万トークンを使います。</p>
+      <p class="hint" data-en="One token is roughly three-quarters of an English word. The baseline is one H100 running a medium model at about 2,500 tokens per second, scaled by GPU performance and model size. One chat exchange uses a few thousand tokens; an AI agent that writes code can use hundreds of thousands to millions a day.">1トークンは日本語でおよそ1文字。H100 1基で中型モデルを動かすと毎秒約2,500トークンを基準に、GPUの性能目安とモデルの大きさで換算しています。チャット1往復は数千トークン、コードを書くAIエージェントは1日に数十万〜数百万トークンを使います。</p>
     </div>
   </section>
 
   <section class="section">
-    <h2>この規模で何ができるか</h2>
-    <p class="lead">GPUの数をH100換算にして、実例と並べました。いま選んでいる条件の位置に印が付きます。</p>
+    <h2 data-en="What can you do at this scale?">この規模で何ができるか</h2>
+    <p class="lead" data-en="GPU counts are converted to H100 equivalents and set beside real examples. Your current selection is marked.">GPUの数をH100換算にして、実例と並べました。いま選んでいる条件の位置に印が付きます。</p>
     <div class="ladder" id="ladder"></div>
   </section>
 
   <section class="section">
-    <h2>日本の事例</h2>
-    <p class="lead">国内で公表されている主なAIデータセンターです。公表の投資額は土地だけ・GPU基盤だけなど範囲がまちまちなので、同じ条件（日本・AI向け液冷）でこの試算機に入れた総額を並べました。ボタンで上の試算に反映できます。</p>
+    <h2 data-en="Examples in Japan">日本の事例</h2>
+    <p class="lead" data-en="Major AI data centers announced in Japan. Published investment figures cover different things (land only, GPU platform only and so on), so each card also shows the total this simulator gives under the same conditions (Japan, AI liquid-cooled). These totals are our estimates, not company figures. Fiscal years (FY) run from April to March, so FY2026 ends in March 2027. Use the button to load a case into the simulator.">国内で公表されている主なAIデータセンターです。公表の投資額は土地だけ・GPU基盤だけなど範囲がまちまちなので、同じ条件（日本・AI向け液冷）でこの試算機に入れた総額を並べました。ボタンで上の試算に反映できます。</p>
     <div class="cases" id="jpCases"></div>
   </section>
 
   <section class="section">
-    <h2>NVIDIA GPUの価格（2026年12月時点の推計）</h2>
-    <p class="lead">データセンター向けGPUは定価が公表されておらず、サーバーやラック単位で取引されます。下の価格は公開されている推計・販売価格の中央付近（Vera Rubinのみ大手クラウド向けの推計）を取り、GPU1基あたりに割り戻したものです。行をクリックすると上の試算に反映されます。</p>
+    <h2 data-en="NVIDIA GPU prices (estimates as of December 2026)">NVIDIA GPUの価格（2026年12月時点の推計）</h2>
+    <p class="lead" data-en="Data center GPUs have no published list price and are sold by the server or rack. The prices below are near the midpoint of public estimates and selling prices (for Vera Rubin, an estimate for large cloud buyers), divided into a per-GPU figure. Click a row to load it into the simulator.">データセンター向けGPUは定価が公表されておらず、サーバーやラック単位で取引されます。下の価格は公開されている推計・販売価格の中央付近（Vera Rubinのみ大手クラウド向けの推計）を取り、GPU1基あたりに割り戻したものです。行をクリックすると上の試算に反映されます。</p>
     <div class="tbl">
       <table>
         <thead><tr>
-          <th>モデル</th><th class="r">1基あたり（サーバー込み）</th><th class="r">取引単位の価格</th><th class="r">メモリ</th><th class="r">消費電力／基</th><th class="r">性能目安</th><th>向いている用途</th>
+          <th data-en="Model">モデル</th><th class="r" data-en="Per GPU (incl. server)">1基あたり（サーバー込み）</th><th class="r" data-en="Price per unit sold">取引単位の価格</th><th class="r" data-en="Memory">メモリ</th><th class="r" data-en="Power per GPU">消費電力／基</th><th class="r" data-en="Performance">性能目安</th><th data-en="Best suited to">向いている用途</th>
         </tr></thead>
         <tbody id="gpuTable"></tbody>
       </table>
     </div>
-    <p class="hint">消費電力はGPU単体ではなく、CPU・スイッチ・ファンを含むシステム全体を1基あたりに割った値です。性能目安はH100＝1とした学習・推論の総合的な目安で、用途によって大きく変わります。</p>
+    <p class="hint" data-en="Power covers the whole system (CPUs, switches and fans included) divided by the number of GPUs, not the GPU alone. Performance is a rough overall guide for training and inference with H100 = 1, and varies widely by workload.">消費電力はGPU単体ではなく、CPU・スイッチ・ファンを含むシステム全体を1基あたりに割った値です。性能目安はH100＝1とした学習・推論の総合的な目安で、用途によって大きく変わります。</p>
   </section>
 
   <section class="section">
-    <h2>1MWあたりの建設費の相場</h2>
+    <h2 data-en="Typical construction cost per MW">1MWあたりの建設費の相場</h2>
     <div class="panel basis" id="basis"></div>
   </section>
 
   <section class="section">
-    <h2>前提と出典</h2>
+    <h2 data-en="Assumptions and sources">前提と出典</h2>
     <div class="refs">
       <div>
-        <h3>計算の前提</h3>
+        <h3 data-en="How the estimate works">計算の前提</h3>
         <ul>
-          <li>建屋・設備費＝IT容量×1MWあたり単価×立地係数。土地代と送電網への接続工事は含みません。</li>
-          <li>IT容量の85%をGPUサーバーに、残り15%をネットワーク・ストレージ・管理用サーバーに使う想定です。</li>
-          <li>ネットワーク・ストレージ費はGPUサーバー費の15%としました。</li>
-          <li>PUE（施設全体の電力÷IT電力）はAI向け液冷1.2、従来型空冷1.4。</li>
-          <li>電気代は受電容量×稼働率80%×8,760時間×地域の産業用単価です。</li>
-          <li>学習量は各GPUのFP8性能×実効効率35%×90日。GPT-4の学習量は報道推計の約2.1×10²⁵ FLOPを使いました。</li>
-          <li>推論はH100 1基で中型モデル毎秒2,500トークンを基準に、小型×6、最先端×0.3、稼働率60%で計算。実際は量子化や並列化の工夫で数倍変わります。</li>
-          <li>日本の立地係数1.5は、Turner &amp; Townsend 2026-27で東京18.28ドル/W・大阪17.15ドル/Wと世界1・2位だったことから、米国平均比で置いた値です。</li>
-          <li>立地係数と電気単価は各種調査をもとにした概算です。個別案件では見積もりで必ず差が出ます。</li>
+          <li data-en="Building and equipment cost = IT capacity × cost per MW × location factor. Land and grid connection work are not included.">建屋・設備費＝IT容量×1MWあたり単価×立地係数。土地代と送電網への接続工事は含みません。</li>
+          <li data-en="85% of IT capacity goes to GPU servers; the other 15% to network, storage and management servers.">IT容量の85%をGPUサーバーに、残り15%をネットワーク・ストレージ・管理用サーバーに使う想定です。</li>
+          <li data-en="Network and storage cost is set at 15% of GPU server cost.">ネットワーク・ストレージ費はGPUサーバー費の15%としました。</li>
+          <li data-en="PUE (total site power ÷ IT power) is 1.2 for AI liquid-cooled and 1.4 for conventional air-cooled sites.">PUE（施設全体の電力÷IT電力）はAI向け液冷1.2、従来型空冷1.4。</li>
+          <li data-en="Electricity = grid capacity × 80% load × 8,760 hours × the local industrial rate.">電気代は受電容量×稼働率80%×8,760時間×地域の産業用単価です。</li>
+          <li data-en="Training compute = each GPU’s FP8 performance × 35% effective efficiency × 90 days. For GPT-4 we use the reported estimate of about 2.1×10²⁵ FLOP.">学習量は各GPUのFP8性能×実効効率35%×90日。GPT-4の学習量は報道推計の約2.1×10²⁵ FLOPを使いました。</li>
+          <li data-en="Inference is based on 2,500 tokens per second for a medium model on one H100, × 6 for small and × 0.3 for frontier models, at 60% utilization. Quantization and parallelization can change this several-fold.">推論はH100 1基で中型モデル毎秒2,500トークンを基準に、小型×6、最先端×0.3、稼働率60%で計算。実際は量子化や並列化の工夫で数倍変わります。</li>
+          <li data-en="We set Japan’s location factor at 1.5 (US average = 1) because Turner &amp; Townsend 2026-27 ranks Tokyo ($18.28/W) and Osaka ($17.15/W) first and second in the world.">日本の立地係数1.5は、Turner &amp; Townsend 2026-27で東京18.28ドル/W・大阪17.15ドル/Wと世界1・2位だったことから、米国平均比で置いた値です。</li>
+          <li data-en="Location factors and electricity rates are approximations based on various surveys. Quotes for a real project will differ.">立地係数と電気単価は各種調査をもとにした概算です。個別案件では見積もりで必ず差が出ます。</li>
         </ul>
       </div>
       <div>
-        <h3>主な出典</h3>
+        <h3 data-en="Main sources">主な出典</h3>
         <ul>
-          <li><a href="https://www.datacentres.com/news/data-centre-construction-costs-11m-per-mw" target="_blank" rel="noopener">JLL 2026見通し：建設費 1MWあたり1,130万ドル（2020年は770万ドル）</a></li>
-          <li><a href="https://www.theenergymag.com/news/2026-05-29/core-scientific-ai-construction-cost" target="_blank" rel="noopener">Core Scientific CEO：AI向けは1MWあたり1,200万ドルに接近</a></li>
-          <li><a href="https://axis-intelligence.com/ai-data-center-cost-per-mw/" target="_blank" rel="noopener">AI向け（GPU込み）は1MWあたり3,000万〜4,500万ドル</a></li>
-          <li><a href="https://theedgemalaysia.com/node/798258" target="_blank" rel="noopener">Cushman &amp; Wakefield：マレーシアは1MWあたり中位960万ドル・上位1,200万ドル</a></li>
-          <li><a href="https://gatewellusa.com/ai-compute/p/nvidia-gb300-nvl72" target="_blank" rel="noopener">GB300 NVL72 販売店の表示価格 450万ドルから</a> ／ <a href="https://www.ancapex.io/gb300-nvl72-price" target="_blank" rel="noopener">430万〜500万ドル、設置込み800万〜860万ドル</a> ／ <a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/" target="_blank" rel="noopener">GB200・GB300の推計比較</a> ／ <a href="https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost" target="_blank" rel="noopener">NVL72の原価分析</a></li>
-          <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece" target="_blank" rel="noopener">Morgan Stanley：Vera Rubin NVL72 約780万ドル、GB300 NVL72 約400万ドル（2026年5月）</a> ／ <a href="https://thebriefscript.com/nvidia-rubin/" target="_blank" rel="noopener">Bernstein：Vera Rubin 約910万ドル</a></li>
-          <li><a href="https://www.amcompute.com/gpu-server-values/b300" target="_blank" rel="noopener">American Compute：HGX B300 新品 40万〜45万ドル</a> ／ <a href="https://www.amcompute.com/gpu-server-values/b200" target="_blank" rel="noopener">HGX B200 新品 36万〜47万ドル（いずれも2026年10月）</a></li>
-          <li><a href="https://www.amcompute.com/gpu-server-values/h100" target="_blank" rel="noopener">American Compute：HGX H100 中古 約19.5万ドル</a> ／ <a href="https://cloudzero.com/blog/h100-gpu-cost/" target="_blank" rel="noopener">H100 新品 約28.5万ドル</a></li>
-          <li><a href="https://www.amcompute.com/gpu-server-values/h200" target="_blank" rel="noopener">American Compute：HGX H200 新品 約34万ドル・中古 約35万ドル</a></li>
-          <li><a href="https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/" target="_blank" rel="noopener">Turner &amp; Townsend 2026-27：東京 18.28ドル/W、大阪 17.15ドル/W（世界1・2位）</a></li>
-          <li><a href="https://www.coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition" target="_blank" rel="noopener">CoreWeave：Vera Rubin NVL72 の提供開始（2026年9月30日）</a></li>
-          <li><a href="https://www.vktr.com/ai-market/nvidia-tells-microsoft-google-oracle-that-ai-server-prices-are-going-up-more-than-15/" target="_blank" rel="noopener">NVIDIA AIサーバー15%超の値上げ報道</a></li>
-          <li><a href="https://blog.google/innovation-and-ai/sundar-pichai-io-2026/" target="_blank" rel="noopener">Google I/O 2026：月3.2千兆トークンを処理</a></li>
-          <li><a href="https://monoist.itmedia.co.jp/mn/articles/2504/10/news016.html" target="_blank" rel="noopener">ABCI 3.0：H200 6,128基、事業費 約350億円</a> ／ <a href="https://atmarkit.itmedia.co.jp/ait/articles/2510/22/news093.html" target="_blank" rel="noopener">さくらインターネットのB200導入</a></li>
-          <li><a href="https://www.softbank.jp/corp/set/data/ir/documents/presentations/fy2025/investors/pdf/sbkk_investors_presentation_20260511.pdf" target="_blank" rel="noopener">ソフトバンク 投資家向け説明会資料（2026年5月11日）：堺140MW・苫小牧50MW規模・投資額</a> ／ <a href="https://k-tai.watch.impress.co.jp/docs/news/2107720.html" target="_blank" rel="noopener">110エクサFLOPS基盤は2027年度完成（ケータイWatch、2026年5月時点の報道）</a></li>
-          <li><a href="https://www.softbank.jp/corp/ir/documents/presentations/fy2026/q2_investors_qa/" target="_blank" rel="noopener">ソフトバンク 投資家向け説明会 主な質疑応答（2026年11月9日）：苫小牧は2027年度に10MWから収益化、堺はその約1年後</a> ／ <a href="https://www.softbank.jp/sbnews/entry/20261130_01" target="_blank" rel="noopener">来春開業の苫小牧（2026年11月30日）</a></li>
-          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027" target="_blank" rel="noopener">NVIDIA 2027年度第3四半期決算（2026年11月17日）：Vera Rubin NVL72 出荷</a></li>
-          <li><a href="https://www.oanda.jp/lab-education/market_news/fomc-dec-2026-review/" target="_blank" rel="noopener">為替：12月のFOMC後に1ドル161円前後（OANDA、2026年12月10日）</a></li>
-          <li><a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand" target="_blank" rel="noopener">Epoch AI：Stargate 各拠点の進捗</a> ／ <a href="https://americanbuildout.com/stargate-abilene/" target="_blank" rel="noopener">アビリーンは8棟中6棟を引き渡し（Oracle、2026年9月）</a></li>
-          <li><a href="https://www.softbank.jp/corp/news/press/sbkk/2025/20250314_01" target="_blank" rel="noopener">ソフトバンク：堺工場の取得（約150MW→250MW超）</a> ／ <a href="https://www.softbank.jp/business/service/platform/datacenter/tomakomai" target="_blank" rel="noopener">苫小牧AIデータセンター</a> ／ <a href="https://www.nikkan.co.jp/articles/view/00691760" target="_blank" rel="noopener">苫小牧 総事業費650億円超</a></li>
-          <li><a href="https://businessnetwork.jp/article/32667/" target="_blank" rel="noopener">KDDI 大阪堺データセンター稼働</a> ／ <a href="https://toyokeizai.net/articles/-/931689" target="_blank" rel="noopener">受電最大50MW（東洋経済）</a> ／ <a href="https://cloud.watch.impress.co.jp/docs/news/2004286.html" target="_blank" rel="noopener">土地・建物の取得100億円</a></li>
-          <li><a href="https://kyodonewsprwire.jp/release/202512191373" target="_blank" rel="noopener">南砺市・GigaStream富山：合計3.1GWの開発計画（2025年12月19日）</a></li>
-          <li><a href="https://www.businessinsider.jp/article/297882/" target="_blank" rel="noopener">さくらインターネット 石狩のGPU整備計画</a></li>
-          <li><a href="https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time" target="_blank" rel="noopener">RTX PRO 6000 Blackwell 13,250ドルへ値上げ</a> ／ <a href="https://letsdatascience.com/news/nvidia-raises-rtx-pro-6000-blackwell-price-again-6d1ae9ff" target="_blank" rel="noopener">さらに16,000ドルへ</a></li>
+          <li><a href="https://www.datacentres.com/news/data-centre-construction-costs-11m-per-mw" target="_blank" rel="noopener" data-en="JLL 2026 outlook: $11.3M per MW to build ($7.7M in 2020)">JLL 2026見通し：建設費 1MWあたり1,130万ドル（2020年は770万ドル）</a></li>
+          <li><a href="https://www.theenergymag.com/news/2026-05-29/core-scientific-ai-construction-cost" target="_blank" rel="noopener" data-en="Core Scientific CEO: AI sites approaching $12M per MW">Core Scientific CEO：AI向けは1MWあたり1,200万ドルに接近</a></li>
+          <li><a href="https://axis-intelligence.com/ai-data-center-cost-per-mw/" target="_blank" rel="noopener" data-en="AI sites including GPUs: $30M–45M per MW">AI向け（GPU込み）は1MWあたり3,000万〜4,500万ドル</a></li>
+          <li><a href="https://theedgemalaysia.com/node/798258" target="_blank" rel="noopener" data-en="Cushman &amp; Wakefield: Malaysia, mid-range $9.6M and high-end $12M per MW">Cushman &amp; Wakefield：マレーシアは1MWあたり中位960万ドル・上位1,200万ドル</a></li>
+          <li><a href="https://gatewellusa.com/ai-compute/p/nvidia-gb300-nvl72" target="_blank" rel="noopener" data-en="GB300 NVL72 dealer price, from $4.5M">GB300 NVL72 販売店の表示価格 450万ドルから</a> / <a href="https://www.ancapex.io/gb300-nvl72-price" target="_blank" rel="noopener" data-en="$4.3M–5.0M; $8.0M–8.6M installed">430万〜500万ドル、設置込み800万〜860万ドル</a> / <a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/" target="_blank" rel="noopener" data-en="Comparison of GB200 and GB300 estimates">GB200・GB300の推計比較</a> / <a href="https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost" target="_blank" rel="noopener" data-en="NVL72 cost analysis">NVL72の原価分析</a></li>
+          <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece" target="_blank" rel="noopener" data-en="Morgan Stanley: Vera Rubin NVL72 about $7.8M, GB300 NVL72 about $4M (May 2026)">Morgan Stanley：Vera Rubin NVL72 約780万ドル、GB300 NVL72 約400万ドル（2026年5月）</a> / <a href="https://thebriefscript.com/nvidia-rubin/" target="_blank" rel="noopener" data-en="Bernstein: Vera Rubin about $9.1M">Bernstein：Vera Rubin 約910万ドル</a></li>
+          <li><a href="https://www.amcompute.com/gpu-server-values/b300" target="_blank" rel="noopener" data-en="American Compute: HGX B300 new, $400K–450K">American Compute：HGX B300 新品 40万〜45万ドル</a> / <a href="https://www.amcompute.com/gpu-server-values/b200" target="_blank" rel="noopener" data-en="HGX B200 new, $360K–470K (both October 2026)">HGX B200 新品 36万〜47万ドル（いずれも2026年10月）</a></li>
+          <li><a href="https://www.amcompute.com/gpu-server-values/h100" target="_blank" rel="noopener" data-en="American Compute: HGX H100 used, about $195K">American Compute：HGX H100 中古 約19.5万ドル</a> / <a href="https://cloudzero.com/blog/h100-gpu-cost/" target="_blank" rel="noopener" data-en="H100 new, about $285K">H100 新品 約28.5万ドル</a></li>
+          <li><a href="https://www.amcompute.com/gpu-server-values/h200" target="_blank" rel="noopener" data-en="American Compute: HGX H200 new, about $340K; used, about $350K">American Compute：HGX H200 新品 約34万ドル・中古 約35万ドル</a></li>
+          <li><a href="https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/" target="_blank" rel="noopener" data-en="Turner &amp; Townsend 2026-27: Tokyo $18.28/W, Osaka $17.15/W (first and second in the world)">Turner &amp; Townsend 2026-27：東京 18.28ドル/W、大阪 17.15ドル/W（世界1・2位）</a></li>
+          <li><a href="https://www.coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition" target="_blank" rel="noopener" data-en="CoreWeave: Vera Rubin NVL72 goes live (September 30, 2026)">CoreWeave：Vera Rubin NVL72 の提供開始（2026年9月30日）</a></li>
+          <li><a href="https://www.vktr.com/ai-market/nvidia-tells-microsoft-google-oracle-that-ai-server-prices-are-going-up-more-than-15/" target="_blank" rel="noopener" data-en="Report: NVIDIA AI server prices to rise more than 15%">NVIDIA AIサーバー15%超の値上げ報道</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/sundar-pichai-io-2026/" target="_blank" rel="noopener" data-en="Google I/O 2026: 3.2 quadrillion tokens processed a month">Google I/O 2026：月3.2千兆トークンを処理</a></li>
+          <li><a href="https://monoist.itmedia.co.jp/mn/articles/2504/10/news016.html" target="_blank" rel="noopener" data-en="ABCI 3.0: 6,128 H200 GPUs, project cost about ¥35 billion (in Japanese)">ABCI 3.0：H200 6,128基、事業費 約350億円</a> / <a href="https://atmarkit.itmedia.co.jp/ait/articles/2510/22/news093.html" target="_blank" rel="noopener" data-en="SAKURA internet’s B200 rollout (in Japanese)">さくらインターネットのB200導入</a></li>
+          <li><a href="https://www.softbank.jp/corp/set/data/ir/documents/presentations/fy2025/investors/pdf/sbkk_investors_presentation_20260511.pdf" target="_blank" rel="noopener" data-en="SoftBank Corp. investor presentation (May 11, 2026): Sakai 140 MW, Tomakomai about 50 MW, investment amounts (in Japanese)">ソフトバンク 投資家向け説明会資料（2026年5月11日）：堺140MW・苫小牧50MW規模・投資額</a> / <a href="https://k-tai.watch.impress.co.jp/docs/news/2107720.html" target="_blank" rel="noopener" data-en="110-exaFLOPS platform due in FY2027 (K-Tai Watch, reported May 2026; in Japanese)">110エクサFLOPS基盤は2027年度完成（ケータイWatch、2026年5月時点の報道）</a></li>
+          <li><a href="https://www.softbank.jp/corp/ir/documents/presentations/fy2026/q2_investors_qa/" target="_blank" rel="noopener" data-en="SoftBank Corp. investor Q&amp;A (November 9, 2026): Tomakomai to earn revenue from 10 MW in FY2027, Sakai about a year later (in Japanese)">ソフトバンク 投資家向け説明会 主な質疑応答（2026年11月9日）：苫小牧は2027年度に10MWから収益化、堺はその約1年後</a> / <a href="https://www.softbank.jp/sbnews/entry/20261130_01" target="_blank" rel="noopener" data-en="Tomakomai to open next spring (November 30, 2026; in Japanese)">来春開業の苫小牧（2026年11月30日）</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027" target="_blank" rel="noopener" data-en="NVIDIA Q3 fiscal 2027 results (November 17, 2026): Vera Rubin NVL72 shipping">NVIDIA 2027年度第3四半期決算（2026年11月17日）：Vera Rubin NVL72 出荷</a></li>
+          <li><a href="https://www.oanda.jp/lab-education/market_news/fomc-dec-2026-review/" target="_blank" rel="noopener" data-en="Exchange rate: around ¥161 per dollar after the December FOMC (OANDA, December 10, 2026; in Japanese)">為替：12月のFOMC後に1ドル161円前後（OANDA、2026年12月10日）</a></li>
+          <li><a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand" target="_blank" rel="noopener" data-en="Epoch AI: status of the Stargate sites">Epoch AI：Stargate 各拠点の進捗</a> / <a href="https://americanbuildout.com/stargate-abilene/" target="_blank" rel="noopener" data-en="Abilene: six of eight buildings delivered (Oracle, September 2026)">アビリーンは8棟中6棟を引き渡し（Oracle、2026年9月）</a></li>
+          <li><a href="https://www.softbank.jp/corp/news/press/sbkk/2025/20250314_01" target="_blank" rel="noopener" data-en="SoftBank Corp.: acquisition of the Sakai plant (about 150 MW, later over 250 MW; in Japanese)">ソフトバンク：堺工場の取得（約150MW→250MW超）</a> / <a href="https://www.softbank.jp/business/service/platform/datacenter/tomakomai" target="_blank" rel="noopener" data-en="Tomakomai AI data center (in Japanese)">苫小牧AIデータセンター</a> / <a href="https://www.nikkan.co.jp/articles/view/00691760" target="_blank" rel="noopener" data-en="Tomakomai: total project cost over ¥65 billion (in Japanese)">苫小牧 総事業費650億円超</a></li>
+          <li><a href="https://businessnetwork.jp/article/32667/" target="_blank" rel="noopener" data-en="KDDI Osaka Sakai Data Center opens (in Japanese)">KDDI 大阪堺データセンター稼働</a> / <a href="https://toyokeizai.net/articles/-/931689" target="_blank" rel="noopener" data-en="Up to 50 MW of grid capacity (Toyo Keizai, in Japanese)">受電最大50MW（東洋経済）</a> / <a href="https://cloud.watch.impress.co.jp/docs/news/2004286.html" target="_blank" rel="noopener" data-en="Land and buildings acquired for ¥10 billion (in Japanese)">土地・建物の取得100億円</a></li>
+          <li><a href="https://kyodonewsprwire.jp/release/202512191373" target="_blank" rel="noopener" data-en="Nanto City and GigaStream Toyama: 3.1 GW development plan (December 19, 2025; in Japanese)">南砺市・GigaStream富山：合計3.1GWの開発計画（2025年12月19日）</a></li>
+          <li><a href="https://www.businessinsider.jp/article/297882/" target="_blank" rel="noopener" data-en="SAKURA internet’s GPU plans for Ishikari (in Japanese)">さくらインターネット 石狩のGPU整備計画</a></li>
+          <li><a href="https://www.tomshardware.com/pc-components/gpus/nvidia-raises-rtx-pro-6000-blackwell-gpu-pricing-to-usd13-250-55-percent-increase-over-msrp-in-a-years-time" target="_blank" rel="noopener" data-en="RTX PRO 6000 Blackwell raised to $13,250">RTX PRO 6000 Blackwell 13,250ドルへ値上げ</a> / <a href="https://letsdatascience.com/news/nvidia-raises-rtx-pro-6000-blackwell-price-again-6d1ae9ff" target="_blank" rel="noopener" data-en="then to $16,000">さらに16,000ドルへ</a></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <p class="notice"><strong>ご利用にあたって</strong>　本ツールは、公開されている推計値・報道・企業資料をもとにした概算です。実際の費用は、土地・電力契約・調達条件・為替などで大きく変わります。投資判断や見積りの代わりにはなりません。数値は価格基準日（2026年12月12日）時点で入手できた公開情報によるもので、その後の価格改定は反映されていません。</p>
+  <p class="notice"><strong data-en="Please note">ご利用にあたって</strong>　<span data-en="This tool gives rough estimates based on public estimates, news reports and company documents. Actual costs vary greatly with land, power contracts, procurement terms, exchange rates and other factors. It is not a substitute for investment advice or a formal quote. Figures reflect public information available on the price date (December 12, 2026) and do not include later price changes.">本ツールは、公開されている推計値・報道・企業資料をもとにした概算です。実際の費用は、土地・電力契約・調達条件・為替などで大きく変わります。投資判断や見積りの代わりにはなりません。数値は価格基準日（2026年12月12日）時点で入手できた公開情報によるもので、その後の価格改定は反映されていません。</span></p>
 
   <footer class="site-foot">
-    <span>作成：<a href="https://questvision.co.jp/" target="_blank" rel="noopener">Quest Vision株式会社</a></span>
-    <span>最終更新 2026-12-12</span>
+    <span><span data-en="Created by ">作成：</span><a href="https://questvision.co.jp/" target="_blank" rel="noopener" data-en="Quest Vision Co.,Ltd.">Quest Vision株式会社</a></span>
+    <span data-en="Last updated 2026-12-13">最終更新 2026-12-13</span>
   </footer>
 </div>
 
 <script>
 // GPU：price＝1基あたりのサーバー込み価格(USD)、unit＝取引単位の価格表記、kw＝システム全体の1基あたり電力、fp8＝密行列FP8性能(PFLOPS)、rel＝H100＝1の総合目安
 const GPUS = [
-  {id:"rubin", name:"Vera Rubin NVL72", gen:"Rubin ／ 2026年後半〜出荷、量産拡大中", price:108300, unitTxt:"1ラック(72基) 約780万ドル", unitRange:"大手クラウド向けの推計780万ドル（Morgan Stanley）を採用。Bernsteinは約910万ドル。一般企業はさらに高い見込み", mem:"288GB HBM4", kw:2.8, fp8:16, rel:10, est:true, use:"次世代フロンティアモデルの学習と大規模推論。CoreWeave・Google Cloud・Azure・OCI・Nebiusで稼働（NVIDIA 11月決算）。2027年初めの納品分から15%超の値上げとの報道"},
-  {id:"gb300", name:"GB300 NVL72", gen:"Blackwell Ultra ／ 2025年後半〜", price:62500, unitTxt:"1ラック(72基) 約450万ドル", unitRange:"370万〜500万ドルの推計が中心（600万〜650万ドルの報道も。設置・ネットワーク込みは570万〜860万ドル）", mem:"288GB HBM3e", kw:1.95, fp8:5, rel:3.6, est:false, use:"いまの主力。ギガワット級AI工場、フロンティアモデルの学習・推論。2027年初めの納品分から15%超の値上げとの報道"},
-  {id:"gb200", name:"GB200 NVL72", gen:"Blackwell ／ 2025年〜", price:43100, unitTxt:"1ラック(72基) 約310万ドル", unitRange:"280万〜340万ドル（ネットワークなど込みは約390万ドルとの推計）", mem:"186GB HBM3e", kw:1.8, fp8:5, rel:3, est:true, use:"GB300の前世代ラック。国内ではKDDI堺などが導入"},
-  {id:"b300", name:"HGX B300", gen:"Blackwell Ultra ／ 2025年後半〜", price:53000, unitTxt:"8基サーバー 約42.5万ドル", unitRange:"40万〜45万ドル", mem:"288GB HBM3e", kw:1.8, fp8:4.5, rel:3.2, est:false, use:"空冷でも組める8基サーバー。企業・クラウドの学習と推論"},
-  {id:"b200", name:"HGX B200", gen:"Blackwell ／ 2025年〜", price:51900, unitTxt:"8基サーバー 約41.5万ドル", unitRange:"36万〜47万ドル", mem:"180GB HBM3e", kw:1.8, fp8:4.5, rel:2.5, est:false, use:"Blackwell初代の8基サーバー。B300との価格差は小さい"},
-  {id:"h200", name:"HGX H200", gen:"Hopper ／ 2024年〜", price:42500, unitTxt:"8基サーバー 約34万ドル", unitRange:"新品 約34万ドル、中古 約35万ドル（新品の供給が細く、中古が新品並み）", mem:"141GB HBM3e", kw:1.28, fp8:1.98, rel:1.4, est:false, use:"H100のメモリ増強版。推論用として根強い需要"},
-  {id:"h100", name:"HGX H100", gen:"Hopper ／ 2022年〜", price:35600, unitTxt:"8基サーバー 新品 約28.5万ドル", unitRange:"中古 約19.5万ドル", mem:"80GB HBM3", kw:1.28, fp8:1.98, rel:1, est:false, use:"生成AIブームの立役者。いまは中古・クラウドで安く使える基準機"},
-  {id:"rtx", name:"RTX PRO 6000 Blackwell", gen:"Blackwell ／ 2025年〜", price:21000, unitTxt:"カード単体 約1.6万ドル", unitRange:"NVIDIA直販価格。発売時は8,565ドル", mem:"96GB GDDR7", kw:0.7, fp8:1.0, rel:0.6, est:true, use:"空冷の普通のサーバーに入る。社内AI・画像生成・小規模推論"},
+  {id:"rubin", name:"Vera Rubin NVL72", gen:"Rubin ／ 2026年後半〜出荷、量産拡大中", price:108300, unitTxt:"1ラック(72基) 約780万ドル", unitRange:"大手クラウド向けの推計780万ドル（Morgan Stanley）を採用。Bernsteinは約910万ドル。一般企業はさらに高い見込み", mem:"288GB HBM4", kw:2.8, fp8:16, rel:10, est:true, use:"次世代フロンティアモデルの学習と大規模推論。CoreWeave・Google Cloud・Azure・OCI・Nebiusで稼働（NVIDIA 11月決算）。2027年初めの納品分から15%超の値上げとの報道",
+    en:{gen:"Rubin / Shipping since the second half of 2026, volume ramping", unitTxt:"About $7.8M per rack (72 GPUs)", unitRange:"Uses the $7.8M estimate for large cloud buyers (Morgan Stanley). Bernstein: about $9.1M. Other companies are likely to pay more", use:"Training next-generation frontier models and large-scale inference. Running at CoreWeave, Google Cloud, Azure, OCI and Nebius (NVIDIA results, November). Reported price rise of more than 15% for deliveries from early 2027"}},
+  {id:"gb300", name:"GB300 NVL72", gen:"Blackwell Ultra ／ 2025年後半〜", price:62500, unitTxt:"1ラック(72基) 約450万ドル", unitRange:"370万〜500万ドルの推計が中心（600万〜650万ドルの報道も。設置・ネットワーク込みは570万〜860万ドル）", mem:"288GB HBM3e", kw:1.95, fp8:5, rel:3.6, est:false, use:"いまの主力。ギガワット級AI工場、フロンティアモデルの学習・推論。2027年初めの納品分から15%超の値上げとの報道",
+    en:{gen:"Blackwell Ultra / Since late 2025", unitTxt:"About $4.5M per rack (72 GPUs)", unitRange:"Most estimates are $3.7M–5.0M (some reports say $6.0M–6.5M; $5.7M–8.6M installed with network)", use:"Today’s mainstream choice for gigawatt-class AI factories and for frontier-model training and inference. Reported price rise of more than 15% for deliveries from early 2027"}},
+  {id:"gb200", name:"GB200 NVL72", gen:"Blackwell ／ 2025年〜", price:43100, unitTxt:"1ラック(72基) 約310万ドル", unitRange:"280万〜340万ドル（ネットワークなど込みは約390万ドルとの推計）", mem:"186GB HBM3e", kw:1.8, fp8:5, rel:3, est:true, use:"GB300の前世代ラック。国内ではKDDI堺などが導入",
+    en:{gen:"Blackwell / Since 2025", unitTxt:"About $3.1M per rack (72 GPUs)", unitRange:"$2.8M–3.4M (about $3.9M estimated with network and other equipment)", use:"The rack generation before GB300. Users in Japan include KDDI’s Sakai site"}},
+  {id:"b300", name:"HGX B300", gen:"Blackwell Ultra ／ 2025年後半〜", price:53000, unitTxt:"8基サーバー 約42.5万ドル", unitRange:"40万〜45万ドル", mem:"288GB HBM3e", kw:1.8, fp8:4.5, rel:3.2, est:false, use:"空冷でも組める8基サーバー。企業・クラウドの学習と推論",
+    en:{gen:"Blackwell Ultra / Since late 2025", unitTxt:"About $425K per 8-GPU server", unitRange:"$400K–450K", use:"An 8-GPU server that can also be air-cooled. Training and inference for companies and cloud providers"}},
+  {id:"b200", name:"HGX B200", gen:"Blackwell ／ 2025年〜", price:51900, unitTxt:"8基サーバー 約41.5万ドル", unitRange:"36万〜47万ドル", mem:"180GB HBM3e", kw:1.8, fp8:4.5, rel:2.5, est:false, use:"Blackwell初代の8基サーバー。B300との価格差は小さい",
+    en:{gen:"Blackwell / Since 2025", unitTxt:"About $415K per 8-GPU server", unitRange:"$360K–470K", use:"The first-generation Blackwell 8-GPU server. Only slightly cheaper than B300"}},
+  {id:"h200", name:"HGX H200", gen:"Hopper ／ 2024年〜", price:42500, unitTxt:"8基サーバー 約34万ドル", unitRange:"新品 約34万ドル、中古 約35万ドル（新品の供給が細く、中古が新品並み）", mem:"141GB HBM3e", kw:1.28, fp8:1.98, rel:1.4, est:false, use:"H100のメモリ増強版。推論用として根強い需要",
+    en:{gen:"Hopper / Since 2024", unitTxt:"About $340K per 8-GPU server", unitRange:"New about $340K, used about $350K (new supply is tight, so used units cost about the same)", use:"An H100 with more memory. Steady demand for inference"}},
+  {id:"h100", name:"HGX H100", gen:"Hopper ／ 2022年〜", price:35600, unitTxt:"8基サーバー 新品 約28.5万ドル", unitRange:"中古 約19.5万ドル", mem:"80GB HBM3", kw:1.28, fp8:1.98, rel:1, est:false, use:"生成AIブームの立役者。いまは中古・クラウドで安く使える基準機",
+    en:{gen:"Hopper / Since 2022", unitTxt:"About $285K per 8-GPU server, new", unitRange:"Used about $195K", use:"The GPU that drove the generative AI boom. Now the baseline, available cheaply used or in the cloud"}},
+  {id:"rtx", name:"RTX PRO 6000 Blackwell", gen:"Blackwell ／ 2025年〜", price:21000, unitTxt:"カード単体 約1.6万ドル", unitRange:"NVIDIA直販価格。発売時は8,565ドル", mem:"96GB GDDR7", kw:0.7, fp8:1.0, rel:0.6, est:true, use:"空冷の普通のサーバーに入る。社内AI・画像生成・小規模推論",
+    en:{gen:"Blackwell / Since 2025", unitTxt:"About $16K per card", unitRange:"NVIDIA direct price. $8,565 at launch", use:"Fits ordinary air-cooled servers. In-house AI, image generation and small-scale inference"}},
 ];
 // 立地：f＝建設費係数（米国平均＝1）、e＝産業用電気単価(USD/kWh)
 const REGIONS = [
-  {id:"us", name:"米国（平均）", f:1.00, e:0.09},
-  {id:"jp", name:"日本（東京・大阪）", f:1.50, e:0.15},
-  {id:"sg", name:"シンガポール", f:1.30, e:0.20},
-  {id:"eu", name:"欧州（独・英など）", f:1.15, e:0.18},
-  {id:"my", name:"マレーシア（ジョホール）", f:0.85, e:0.10},
-  {id:"in", name:"インド", f:0.65, e:0.09},
+  {id:"us", name:"米国（平均）", f:1.00, e:0.09,
+    en:{loc:"the United States", name:"United States (average)"}},
+  {id:"jp", name:"日本（東京・大阪）", f:1.50, e:0.15,
+    en:{loc:"Japan", name:"Japan (Tokyo, Osaka)"}},
+  {id:"sg", name:"シンガポール", f:1.30, e:0.20,
+    en:{loc:"Singapore", name:"Singapore"}},
+  {id:"eu", name:"欧州（独・英など）", f:1.15, e:0.18,
+    en:{loc:"Europe", name:"Europe (Germany, UK, etc.)"}},
+  {id:"my", name:"マレーシア（ジョホール）", f:0.85, e:0.10,
+    en:{loc:"Malaysia", name:"Malaysia (Johor)"}},
+  {id:"in", name:"インド", f:0.65, e:0.09,
+    en:{loc:"India", name:"India"}},
 ];
 // 建屋：perMw＝米国でのIT容量1MWあたり建設費(USD百万)、pue
-const FTYPES = {ai:{name:"AI向け（液冷）", perMw:16, pue:1.2}, std:{name:"従来型（空冷）", perMw:11.3, pue:1.4}};
+const FTYPES = {ai:{name:"AI向け（液冷）", perMw:16, pue:1.2, en:{name:"an AI (liquid-cooled) building"}}, std:{name:"従来型（空冷）", perMw:11.3, pue:1.4, en:{name:"a conventional (air-cooled) building"}}};
 const PRESETS = [10,50,100,300,1000,5000];
 const COMPUTE_SHARE = 0.85, NET_RATE = 0.15, LOAD = 0.8, MFU = 0.35, HOME_KW = 0.45, GPT4_FLOP = 2.1e25;
 const TIERS = [
-  {min:0, max:1e3, title:"社内AI・研究室", desc:"自社データでの微調整、社内向けチャットや文書検索、数千人規模への推論サービス。ゼロからの大規模言語モデル学習はまだ厳しい規模です。", ex:"例：大学研究室、企業の社内GPUクラスター（1MW前後）", jp:"国内：大学・企業の研究用GPUサーバー群"},
-  {min:1e3, max:1e4, title:"国の研究拠点・AIスタートアップ", desc:"数百億パラメータ級のモデルをゼロから学習できます。国産LLMの開発や、業界特化モデルの提供が現実的になります。", ex:"例：国の研究用スーパーコンピューター、国産LLMを開発するスタートアップ", jp:"国内：産総研 ABCI 3.0（H200 6,128基）、さくらインターネット 石狩（H100・H200・B200 約5,000基超）"},
-  {min:1e4, max:1e5, title:"フロンティアモデルの学習", desc:"GPT-4級のモデルを数か月で学習できます。数百万〜数千万人規模のAIサービスも支えられます。", ex:"例：Meta Llama 3.1 405B（H100 1.6万基で学習）、xAI Colossus 初期（H100 10万基、約150MW）", jp:"国内：KDDI 大阪堺（受電最大50MWとの報道。GPU台数は非公表）、ソフトバンク 苫小牧（50MW対応の建物。2027年度に10MWから）"},
-  {min:1e5, max:1e6, title:"ギガワット級AI工場", desc:"次世代フロンティアモデルを学習しながら、世界規模の推論を同時にこなす規模。原子力発電所1基分前後の電力を使います。", ex:"例：OpenAI Stargate テキサス州アビリーン（約1.2GW計画。2026年9月時点で8棟中6棟を引き渡し。追加拡張は見送りとの報道）、xAI Colossus 2", jp:"国内：ソフトバンク 堺（140MW→将来250MW超）、ソフトバンク 苫小牧の将来計画（300MW超）"},
-  {min:1e6, max:Infinity, title:"国家プロジェクト級", desc:"一企業の枠を超え、電力網や発電所の新設とセットで進む規模。投資額は数十兆円に達します。", ex:"例：Meta Hyperion（最大5GW計画）、Stargate 全体（10GW計画）", jp:"国内：富山県南砺市「南砺キャンパス」（合計3.1GWの用地開発計画。第1フェーズは400MW相当。2025年12月発表）"},
+  {min:0, max:1e3, title:"社内AI・研究室", desc:"自社データでの微調整、社内向けチャットや文書検索、数千人規模への推論サービス。ゼロからの大規模言語モデル学習はまだ厳しい規模です。", ex:"例：大学研究室、企業の社内GPUクラスター（1MW前後）", jp:"国内：大学・企業の研究用GPUサーバー群",
+    en:{title:"In-house AI and research labs", desc:"Fine-tuning on your own data, internal chat and document search, and inference for a few thousand people. Still too small to train a large language model from scratch.", ex:"Examples: university labs, in-house company GPU clusters (around 1 MW)", jp:"In Japan: GPU servers for research at universities and companies"}},
+  {min:1e3, max:1e4, title:"国の研究拠点・AIスタートアップ", desc:"数百億パラメータ級のモデルをゼロから学習できます。国産LLMの開発や、業界特化モデルの提供が現実的になります。", ex:"例：国の研究用スーパーコンピューター、国産LLMを開発するスタートアップ", jp:"国内：産総研 ABCI 3.0（H200 6,128基）、さくらインターネット 石狩（H100・H200・B200 約5,000基超）",
+    en:{title:"National research centers and AI startups", desc:"Enough to train models with tens of billions of parameters from scratch. Building a national LLM or industry-specific models becomes realistic.", ex:"Examples: national research supercomputers, startups building their own LLMs", jp:"In Japan: AIST ABCI 3.0 (6,128 H200 GPUs), SAKURA internet Ishikari (roughly 5,000 or more H100, H200 and B200 GPUs)"}},
+  {min:1e4, max:1e5, title:"フロンティアモデルの学習", desc:"GPT-4級のモデルを数か月で学習できます。数百万〜数千万人規模のAIサービスも支えられます。", ex:"例：Meta Llama 3.1 405B（H100 1.6万基で学習）、xAI Colossus 初期（H100 10万基、約150MW）", jp:"国内：KDDI 大阪堺（受電最大50MWとの報道。GPU台数は非公表）、ソフトバンク 苫小牧（50MW対応の建物。2027年度に10MWから）",
+    en:{title:"Training frontier models", desc:"Enough to train a GPT-4-class model in a few months, or to support AI services used by millions to tens of millions of people.", ex:"Examples: Meta Llama 3.1 405B (trained on 16,000 H100s), early xAI Colossus (100,000 H100s, about 150 MW)", jp:"In Japan: KDDI Osaka Sakai (reported up to 50 MW of grid capacity; GPU count not disclosed), SoftBank Corp. Tomakomai (building designed for 50 MW, starting from 10 MW in FY2027, April 2027–March 2028)"}},
+  {min:1e5, max:1e6, title:"ギガワット級AI工場", desc:"次世代フロンティアモデルを学習しながら、世界規模の推論を同時にこなす規模。原子力発電所1基分前後の電力を使います。", ex:"例：OpenAI Stargate テキサス州アビリーン（約1.2GW計画。2026年9月時点で8棟中6棟を引き渡し。追加拡張は見送りとの報道）、xAI Colossus 2", jp:"国内：ソフトバンク 堺（140MW→将来250MW超）、ソフトバンク 苫小牧の将来計画（300MW超）",
+    en:{title:"Gigawatt-class AI factories", desc:"Trains next-generation frontier models while serving inference worldwide. Uses roughly the output of one nuclear reactor.", ex:"Examples: OpenAI Stargate in Abilene, Texas (about 1.2 GW planned; six of eight buildings delivered as of September 2026; further expansion reportedly dropped), xAI Colossus 2", jp:"In Japan: SoftBank Corp. Sakai (140 MW, later over 250 MW), future plans for SoftBank Corp. Tomakomai (over 300 MW)"}},
+  {min:1e6, max:Infinity, title:"国家プロジェクト級", desc:"一企業の枠を超え、電力網や発電所の新設とセットで進む規模。投資額は数十兆円に達します。", ex:"例：Meta Hyperion（最大5GW計画）、Stargate 全体（10GW計画）", jp:"国内：富山県南砺市「南砺キャンパス」（合計3.1GWの用地開発計画。第1フェーズは400MW相当。2025年12月発表）",
+    en:{title:"National-project scale", desc:"Beyond what one company can do alone: it moves forward together with new power grids and power plants. Investment reaches hundreds of billions of dollars.", ex:"Examples: Meta Hyperion (up to 5 GW planned), Stargate overall (10 GW planned)", jp:"In Japan: Nanto Campus in Nanto City, Toyama (3.1 GW site development plan in total; phase one is about 400 MW; announced December 2025)"}},
 ];
 // 日本の事例：mw＝受電容量ベースで試算に入れる値。公表値は各社発表・報道ベース
 const JP_CASES = [
-  {name:"ソフトバンク 堺AIデータセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 140MW（110エクサFLOPSのAI計算基盤に必要な容量）→ 将来250MW超", gpu:"非公表", money:"土地・建物の取得 約1,000億円。北海道と堺のAIデータセンター投資の公表額は計1,350億円（2026年3月までの公表分、補助金控除後）", when:"収益化は苫小牧の約1年後の見込み（2026年11月の投資家説明会）。2026年度のAI関連投資1,600億円の大半が堺向け", mw:140, g:"gb300"},
-  {name:"ソフトバンク 苫小牧AIデータセンター", place:"北海道苫小牧市", scale:"データホール棟 最大50MW規模 → 将来300MW超", gpu:"非公表", money:"総事業費650億円超（2023年11月の発表時点。当時の計画は受電10MW。国の補助300億円）", when:"2026年度中（2027年春）の開業予定。2027年度に10MWから収益化し、順次拡張（2026年11月の投資家説明会）", mw:50, g:"gb300"},
-  {name:"KDDI 大阪堺データセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 最大50MW（報道）", gpu:"GB200 NVL72 など、直接液冷", money:"土地・建物の取得 100億円。設備・GPUを含む総額は非公表", when:"2026年1月 稼働", mw:50, g:"gb200"},
-  {name:"産総研 ABCI 3.0", place:"千葉県柏市", scale:"H200 6,128基（電力はGPU数から逆算 約11MW）", gpu:"H200（8基×766台）", money:"事業費 約350億円（初期費用と初年度保守、既存の建屋を利用）", when:"2025年1月 一般提供開始", mw:11, g:"h200"},
-  {name:"さくらインターネット 石狩データセンター", place:"北海道石狩市", scale:"H100・H200・B200 合計 約5,000基超 → 2027年度末までにさらに拡大", gpu:"H100、H200、B200", money:"GPU基盤に2027年度末までで約1,000億円（国の助成あり）", when:"2024年〜順次稼働", mw:10, g:"h200"},
+  {name:"ソフトバンク 堺AIデータセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 140MW（110エクサFLOPSのAI計算基盤に必要な容量）→ 将来250MW超", gpu:"非公表", money:"土地・建物の取得 約1,000億円。北海道と堺のAIデータセンター投資の公表額は計1,350億円（2026年3月までの公表分、補助金控除後）", when:"収益化は苫小牧の約1年後の見込み（2026年11月の投資家説明会）。2026年度のAI関連投資1,600億円の大半が堺向け", mw:140, g:"gb300",
+    en:{name:"SoftBank Corp. Osaka Sakai AI Data Center", place:"Sakai, Osaka (former Sharp Sakai plant)", scale:"140 MW of grid capacity (what its 110-exaFLOPS AI platform needs), later over 250 MW", gpu:"Not disclosed", money:"Land and buildings: about ¥100 billion. Announced AI data center investment for Hokkaido and Sakai combined: ¥135 billion (announced by March 2026, net of subsidies)", when:"Expected to earn revenue about a year after Tomakomai (investor briefing, November 2026). Sakai takes most of the ¥160 billion AI-related investment planned for FY2026"}},
+  {name:"ソフトバンク 苫小牧AIデータセンター", place:"北海道苫小牧市", scale:"データホール棟 最大50MW規模 → 将来300MW超", gpu:"非公表", money:"総事業費650億円超（2023年11月の発表時点。当時の計画は受電10MW。国の補助300億円）", when:"2026年度中（2027年春）の開業予定。2027年度に10MWから収益化し、順次拡張（2026年11月の投資家説明会）", mw:50, g:"gb300",
+    en:{name:"SoftBank Corp. Hokkaido Tomakomai AI Data Center", place:"Tomakomai, Hokkaido", scale:"Data hall building of up to about 50 MW, later over 300 MW", gpu:"Not disclosed", money:"Total project cost over ¥65 billion (as announced in November 2023, when the plan was 10 MW of grid capacity; ¥30 billion in government subsidies)", when:"Due to open in FY2026 (spring 2027). Revenue from 10 MW in FY2027, then gradual expansion (investor briefing, November 2026)"}},
+  {name:"KDDI 大阪堺データセンター", place:"大阪府堺市（旧シャープ堺工場）", scale:"受電 最大50MW（報道）", gpu:"GB200 NVL72 など、直接液冷", money:"土地・建物の取得 100億円。設備・GPUを含む総額は非公表", when:"2026年1月 稼働", mw:50, g:"gb200",
+    en:{name:"KDDI Osaka Sakai Data Center", place:"Sakai, Osaka (former Sharp Sakai plant)", scale:"Up to 50 MW of grid capacity (reported)", gpu:"GB200 NVL72 and others, direct liquid cooling", money:"Land and buildings: ¥10 billion. Total including equipment and GPUs not disclosed", when:"Operating since January 2026"}},
+  {name:"産総研 ABCI 3.0", place:"千葉県柏市", scale:"H200 6,128基（電力はGPU数から逆算 約11MW）", gpu:"H200（8基×766台）", money:"事業費 約350億円（初期費用と初年度保守、既存の建屋を利用）", when:"2025年1月 一般提供開始", mw:11, g:"h200",
+    en:{name:"AIST ABCI 3.0", place:"Kashiwa, Chiba", scale:"6,128 H200 GPUs (about 11 MW, calculated from the GPU count)", gpu:"H200 (8 GPUs × 766 servers)", money:"Project cost about ¥35 billion (initial cost and first-year maintenance, in an existing building)", when:"General availability since January 2025"}},
+  {name:"さくらインターネット 石狩データセンター", place:"北海道石狩市", scale:"H100・H200・B200 合計 約5,000基超 → 2027年度末までにさらに拡大", gpu:"H100、H200、B200", money:"GPU基盤に2027年度末までで約1,000億円（国の助成あり）", when:"2024年〜順次稼働", mw:10, g:"h200",
+    en:{name:"SAKURA internet Ishikari Data Center", place:"Ishikari, Hokkaido", scale:"Roughly 5,000 or more H100, H200 and B200 GPUs in total, with more to come by the end of FY2027", gpu:"H100, H200, B200", money:"About ¥100 billion for GPU infrastructure through FY2027 (with government support)", when:"In operation in stages since 2024"}},
 ];
 
 const $ = id => document.getElementById(id);
@@ -380,23 +417,35 @@ const state = {mw:100, basis:"it", region:"us", ftype:"ai", gpu:"gb300", fx:161,
 const H100_TPS = 2500, INF_LOAD = 0.6, STREAM_TPS = 50, CHAT_TOK = 5e4, AGENT_TOK = 1e6, GOOGLE_MONTH = 3.2e15;
 const MODEL_F = {small:6, mid:1, frontier:0.3};
 
+// 言語：ja / en。#en・#ja のリンク → 前回の選択 → ブラウザの言語 の順で決める
+let lang = "ja";
+const L = (ja,en) => lang==="en" ? en : ja;
+const tr = (o,k) => lang==="en" && o.en && o.en[k] ? o.en[k] : o[k];
+const num = n => Math.round(n).toLocaleString("en-US");
+
 function fmtJ(usd){
   const y = usd*state.fx;
+  if (lang==="en") return y>=9.995e11 ? "¥"+(y/1e12).toFixed(y>=1e13?1:2)+" trillion" : y>=1e9 ? "¥"+(y>=1e11?num(y/1e9):(y/1e9).toFixed(1))+" billion" : "¥"+num(y/1e6)+" million";
   if (y >= 1e12) return (y/1e12).toFixed(y>=1e13?1:2)+"兆円";
   if (y >= 1e8) return Math.round(y/1e8).toLocaleString()+"億円";
   return Math.round(y/1e4).toLocaleString()+"万円";
 }
 function fmtU(usd){
-  if (usd >= 1e9) return "$"+(usd/1e9).toFixed(usd>=1e10?1:2)+"B";
+  if (usd >= 1e12) return "$"+(usd/1e12).toFixed(2)+"T";
+  if (usd >= (lang==="en"?9.995e8:1e9)) return "$"+(usd/1e9).toFixed(usd>=1e10?1:2)+"B";
   if (usd >= 1e6) return "$"+(usd/1e6).toFixed(1)+"M";
   return "$"+Math.round(usd/1e3).toLocaleString()+"K";
 }
+// 日本語は円、英語はドルを主役にする
+const money = usd => L(fmtJ,fmtU)(usd), moneySub = usd => L(fmtU,fmtJ)(usd);
 function fmtN(n){
+  if (lang==="en") return n>=1e9 ? (n/1e9).toFixed(2)+"B" : n>=1e6 ? (n/1e6).toFixed(n>=1e8?0:n>=1e7?1:2)+"M" : num(n>=1e4 ? Math.round(n/100)*100 : n);
   if (n >= 1e8) return (n/1e8).toFixed(2)+"億";
   if (n >= 1e4) return (n/1e4).toFixed(n>=1e6?0:1)+"万";
   return Math.round(n).toLocaleString();
 }
 function fmtBig(n){
+  if (lang==="en") return n>=1e15 ? (n/1e15).toFixed(1)+" quadrillion" : n>=1e12 ? (n/1e12).toFixed(n>=1e14?0:1)+" trillion" : n>=1e9 ? (n/1e9).toFixed(0)+" billion" : fmtN(n);
   if (n >= 1e16) return (n/1e16).toFixed(1)+"京";
   if (n >= 1e12) return (n/1e12).toFixed(n>=1e14?0:1)+"兆";
   if (n >= 1e8) return (n/1e8).toFixed(0)+"億";
@@ -425,75 +474,76 @@ function calc(s=state){
 
 function render(){
   const c = calc();
-  $("totJ").textContent = "約"+fmtJ(c.total);
-  $("totU").textContent = fmtU(c.total)+"（1ドル＝"+state.fx+"円）";
+  $("totJ").textContent = L("約","≈ ")+money(c.total);
+  $("totU").textContent = moneySub(c.total)+L("（1ドル＝"+state.fx+"円）"," (at ¥"+state.fx+" per US$)");
   [["b1",c.facility],["b2",c.gpuCost],["b3",c.net]].forEach(([id,v])=>$(id).style.width=(v/c.total*100)+"%");
-  $("l1").textContent = fmtJ(c.facility); $("l1s").textContent = fmtU(c.facility)+" ・ "+Math.round(c.facility/c.total*100)+"%";
-  $("l2").textContent = fmtJ(c.gpuCost); $("l2s").textContent = fmtU(c.gpuCost)+" ・ "+Math.round(c.gpuCost/c.total*100)+"%";
-  $("l3").textContent = fmtJ(c.net); $("l3s").textContent = fmtU(c.net)+" ・ "+Math.round(c.net/c.total*100)+"%";
-  $("kGpu").textContent = fmtN(c.count)+"基";
-  $("kGpuS").textContent = c.g.name+(["gb300","gb200","rubin"].includes(c.g.id) ? "（"+fmtN(Math.ceil(c.count/72))+"ラック）" : "（"+fmtN(Math.ceil(c.count/8))+"台）");
-  $("kH100").textContent = fmtN(c.h100)+"基分";
-  $("kPerMw").textContent = fmtJ(c.total/c.itMW);
+  $("l1").textContent = money(c.facility); $("l1s").textContent = moneySub(c.facility)+" ・ "+Math.round(c.facility/c.total*100)+"%";
+  $("l2").textContent = money(c.gpuCost); $("l2s").textContent = moneySub(c.gpuCost)+" ・ "+Math.round(c.gpuCost/c.total*100)+"%";
+  $("l3").textContent = money(c.net); $("l3s").textContent = moneySub(c.net)+" ・ "+Math.round(c.net/c.total*100)+"%";
+  $("kGpu").textContent = fmtN(c.count)+L("基","");
+  $("kGpuS").textContent = c.g.name+(["gb300","gb200","rubin"].includes(c.g.id) ? L("（"+fmtN(Math.ceil(c.count/72))+"ラック）"," ("+fmtN(Math.ceil(c.count/72))+" racks)") : L("（"+fmtN(Math.ceil(c.count/8))+"台）"," ("+fmtN(Math.ceil(c.count/8))+" servers)"));
+  $("kH100").textContent = fmtN(c.h100)+L("基分","");
+  $("kPerMw").textContent = money(c.total/c.itMW);
   $("kGrid").textContent = fmtMW(c.gridMW);
   $("kGridS").textContent = "IT "+fmtMW(c.itMW)+" × PUE "+c.f.pue;
-  $("kElec").textContent = fmtJ(c.elec);
-  $("kElecS").textContent = c.r.name+" "+Math.round(c.r.e*state.fx)+"円/kWh";
-  $("kHome").textContent = fmtN(c.gridMW*1000/HOME_KW)+"世帯";
+  $("kElec").textContent = money(c.elec);
+  $("kElecS").textContent = tr(c.r,"name")+" "+L(Math.round(c.r.e*state.fx)+"円/kWh","$"+c.r.e.toFixed(2)+"/kWh");
+  $("kHome").textContent = fmtN(c.gridMW*1000/HOME_KW)+L("世帯"," homes");
   const ratio = c.flop/GPT4_FLOP;
-  $("kTrain").textContent = ratio>=1 ? "GPT-4の"+(ratio>=10?Math.round(ratio):ratio.toFixed(1))+"倍" : "GPT-4の"+(ratio*100).toFixed(ratio<0.1?1:0)+"%";
-  $("kYear").textContent = fmtJ(c.yearly);
+  $("kTrain").textContent = L("GPT-4の","")+(ratio>=1 ? (ratio>=10?num(ratio):ratio.toFixed(1))+L("倍","× GPT-4") : (ratio*100).toFixed(ratio<0.1?1:0)+L("%","% of GPT-4"));
+  $("kYear").textContent = money(c.yearly);
   const share = Math.round((c.gpuCost+c.net)/c.total*100);
-  $("insight").innerHTML = `<b>${fmtMW(state.mw)}</b>（${state.basis==="it"?"IT容量":"受電容量"}）を${c.r.name}に${c.f.name}で建て、${c.g.name}を載せると総額は<b>約${fmtJ(c.total)}</b>。そのうち<b>${share}%</b>がGPUとネットワークで、建物よりも中身のほうが高くつきます。GPUは5年ほどで世代交代するため、建物を使い続けながら中身を入れ替えていくのが一般的です。`;
+  $("insight").innerHTML = lang==="en" ? `Building <b>${fmtMW(state.mw)}</b> (${state.basis==="it"?"IT capacity":"grid capacity"}) as ${tr(c.f,"name")} with ${c.g.name} in ${tr(c.r,"loc")} costs <b>about ${money(c.total)}</b> in total. GPUs and network make up <b>${share}%</b> of that, ${share>50?"so what goes inside costs more than the building itself":share<50?"so in this case the building and equipment cost more than what goes inside":"so the building and what goes inside cost about the same"}. GPUs are typically replaced after about five years, so operators usually keep the building and swap out what is inside.` : `<b>${fmtMW(state.mw)}</b>（${state.basis==="it"?"IT容量":"受電容量"}）を${c.r.name}に${c.f.name}で建て、${c.g.name}を載せると総額は<b>約${fmtJ(c.total)}</b>。そのうち<b>${share}%</b>がGPUとネットワークで、${share>50?"建物よりも中身のほうが高くつきます":share<50?"この条件では建物・設備のほうが高くつきます":"建物と中身がほぼ同じ金額です"}。GPUは5年ほどで世代交代するため、建物を使い続けながら中身を入れ替えていくのが一般的です。`;
   // 推論
   const tps = c.h100*H100_TPS*MODEL_F[state.model]*INF_LOAD;
   const perDay = tps*86400, rev = perDay*365/1e6*state.tokPrice;
   $("iTps").textContent = fmtN(tps);
-  $("iConc").textContent = fmtN(tps/STREAM_TPS)+"人";
-  $("iChat").textContent = fmtN(perDay/CHAT_TOK)+"人";
-  $("iAgent").textContent = fmtN(perDay/AGENT_TOK)+"人";
+  $("iConc").textContent = fmtN(tps/STREAM_TPS)+L("人"," people");
+  $("iChat").textContent = fmtN(perDay/CHAT_TOK)+L("人"," people");
+  $("iAgent").textContent = fmtN(perDay/AGENT_TOK)+L("人"," people");
   $("iMonth").textContent = fmtBig(perDay*30);
   const gr = perDay*30/GOOGLE_MONTH;
-  $("iGoogle").textContent = gr>=1 ? gr.toFixed(1)+"倍" : (gr*100).toFixed(gr<0.01?2:1)+"%";
-  $("iRev").textContent = fmtJ(rev);
-  $("iRevS").textContent = fmtU(rev)+"（100万トークン $"+state.tokPrice+"）";
-  $("iPay").textContent = (c.total/rev).toFixed(1)+"年";
+  $("iGoogle").textContent = gr>=1 ? gr.toFixed(1)+L("倍","×") : (gr*100).toFixed(gr<0.01?2:1)+"%";
+  $("iRev").textContent = money(rev);
+  $("iRevS").textContent = moneySub(rev)+L("（100万トークン $"+state.tokPrice+"）"," ($"+state.tokPrice+" per 1M tokens)");
+  $("iPay").textContent = (c.total/rev).toFixed(1)+L("年"," years");
   // 段階表
   $("ladder").innerHTML = TIERS.map(t=>{
     const on = c.h100>=t.min && c.h100<t.max;
-    const rng = t.max===Infinity ? "H100換算 "+fmtN(t.min)+"基〜" : "H100換算 "+(t.min?fmtN(t.min):"0")+"〜"+fmtN(t.max)+"基";
-    return `<div class="rung${on?" on":""}"><div class="rng">${rng}</div><div><h3>${t.title}${on?'<span class="tag">いまの条件</span>':""}</h3><p>${t.desc}</p><p class="ex">${t.ex}</p><p class="ex jp">${t.jp}</p></div></div>`;
+    const lo = t.min?fmtN(t.min):"0", hi = t.max===Infinity?"":fmtN(t.max);
+    const rng = L("H100換算 "+lo+(hi?"〜"+hi+"基":"基〜"), (hi?lo+"–"+hi:lo+"+").replace(/1\.00M/g,"1 million")+" H100 equivalents");
+    return `<div class="rung${on?" on":""}"><div class="rng">${rng}</div><div><h3>${tr(t,"title")}${on?`<span class="tag">${L("いまの条件","Your selection")}</span>`:""}</h3><p>${tr(t,"desc")}</p><p class="ex">${tr(t,"ex")}</p><p class="ex jp">${tr(t,"jp")}</p></div></div>`;
   }).join("");
   // 日本の事例
   $("jpCases").innerHTML = JP_CASES.map((k,i)=>{
     const cfg = {...state, mw:k.mw, basis:"grid", region:"jp", ftype:"ai", gpu:k.g};
     const e = calc(cfg), gname = GPUS.find(x=>x.id===k.g).name;
-    return `<div class="case"><div><h3>${k.name}</h3><p class="gen">${k.place} ・ ${k.when}</p></div>
-      <dl><dt>規模</dt><dd>${k.scale}</dd><dt>GPU</dt><dd>${k.gpu}</dd><dt>公表の投資額</dt><dd>${k.money}</dd></dl>
-      <div class="est-box"><span class="gen">この試算機で計算すると（受電${fmtMW(k.mw)}・${gname}）</span><span class="num v">約${fmtJ(e.total)}</span><span class="gen">GPU ${fmtN(e.count)}基 ・ H100換算 ${fmtN(e.h100)}基</span></div>
-      <button type="button" class="chip" data-case="${i}">この条件で試算する</button></div>`;
+    return `<div class="case"><div><h3>${tr(k,"name")}</h3><p class="gen">${tr(k,"place")} ・ ${tr(k,"when")}</p></div>
+      <dl><dt>${L("規模","Size")}</dt><dd>${tr(k,"scale")}</dd><dt>GPU</dt><dd>${tr(k,"gpu")}</dd><dt>${L("公表の投資額","Announced investment")}</dt><dd>${tr(k,"money")}</dd></dl>
+      <div class="est-box"><span class="gen">${L(`この試算機で計算すると（受電${fmtMW(k.mw)}・${gname}）`,`Our estimate (${fmtMW(k.mw)} grid capacity, ${gname})`)}</span><span class="num v">${L("約","≈ ")}${money(e.total)}</span><span class="gen">${L(`GPU ${fmtN(e.count)}基 ・ H100換算 ${fmtN(e.h100)}基`,`${fmtJ(e.total)} ・ ${fmtN(e.count)} GPUs ・ ${fmtN(e.h100)} H100 equivalents`)}</span></div>
+      <button type="button" class="chip" data-case="${i}">${L("この条件で試算する","Load into simulator")}</button></div>`;
   }).join("");
   // GPU表
   $("gpuTable").innerHTML = GPUS.map(g=>`<tr data-id="${g.id}" class="${g.id===state.gpu?"sel":""}" tabindex="0">
-    <td><b>${g.name}</b>${g.est?' <span class="est">推計幅大</span>':""}<div class="gen">${g.gen}</div></td>
-    <td class="r num">$${g.price.toLocaleString()}<div class="gen">約${Math.round(g.price*state.fx/1e4).toLocaleString()}万円</div></td>
-    <td class="r">${g.unitTxt}<div class="gen">${g.unitRange}</div></td>
+    <td><b>${g.name}</b>${g.est?` <span class="est">${L("推計幅大","Wide range")}</span>`:""}<div class="gen">${tr(g,"gen")}</div></td>
+    <td class="r num">$${g.price.toLocaleString()}<div class="gen">${L(`約${num(g.price*state.fx/1e4)}万円`,`≈ ${fmtJ(g.price)}`)}</div></td>
+    <td class="r">${tr(g,"unitTxt")}<div class="gen">${tr(g,"unitRange")}</div></td>
     <td class="r num">${g.mem}</td>
     <td class="r num">${g.kw} kW</td>
     <td class="r num">${g.rel}</td>
-    <td>${g.use}</td></tr>`).join("");
-  $("gpuHint").textContent = c.g.unitTxt+"（1基あたり約"+Math.round(c.g.price*state.fx/1e4).toLocaleString()+"万円）";
+    <td>${tr(g,"use")}</td></tr>`).join("");
+  $("gpuHint").textContent = tr(c.g,"unitTxt")+L("（1基あたり約"+num(c.g.price*state.fx/1e4)+"万円）"," (about $"+num(c.g.price)+" per GPU)");
   // 相場
   const mine = c.total/c.itMW/1e6;
   const rows = [
-    ["従来型の建設費（JLL 2026）", 11.3, 11.3, false],
-    ["AI向けの建屋・設備", 15, 25, false],
-    ["AI向け 総額（GPU込み）", 30, 45, true],
+    [L("従来型の建設費（JLL 2026）","Conventional build (JLL 2026)"), 11.3, 11.3, false],
+    [L("AI向けの建屋・設備","AI building and equipment"), 15, 25, false],
+    [L("AI向け 総額（GPU込み）","AI total (incl. GPUs)"), 30, 45, true],
   ];
   const maxV = Math.max(60, mine*1.1);
-  $("basis").innerHTML = rows.map(([n,a,b,amb])=>`<div class="row"><span>${n}</span><div class="track"><i class="${amb?"amb":""}" style="left:${a/maxV*100}%;width:${Math.max(1,(b-a)/maxV*100)}%"></i></div><span class="num">${a===b?"$"+a+"M":"$"+a+"〜"+b+"M"}</span></div>`).join("")
-   + `<div class="row"><span><b>いまの試算</b></span><div class="track"><b style="left:calc(${Math.min(mine/maxV*100,100)}% - 1px)"></b></div><span class="num"><b>$${mine.toFixed(1)}M</b></span></div>`
-   + `<p class="hint">単位はIT容量1MWあたりの百万ドル。2020年の770万ドルから2026年は1,130万ドルへ、6年で約47%上昇しています。</p>`;
+  $("basis").innerHTML = rows.map(([n,a,b,amb])=>`<div class="row"><span>${n}</span><div class="track"><i class="${amb?"amb":""}" style="left:${a/maxV*100}%;width:${Math.max(1,(b-a)/maxV*100)}%"></i></div><span class="num">${a===b?"$"+a+"M":"$"+a+L("〜","–")+b+"M"}</span></div>`).join("")
+   + `<div class="row"><span><b>${L("いまの試算","Your estimate")}</b></span><div class="track"><b style="left:calc(${Math.min(mine/maxV*100,100)}% - 1px)"></b></div><span class="num"><b>$${mine.toFixed(1)}M</b></span></div>`
+   + `<p class="hint">${L("単位はIT容量1MWあたりの百万ドル。2020年の770万ドルから2026年は1,130万ドルへ、6年で約47%上昇しています。","Millions of US dollars per MW of IT capacity. The JLL figure rose from $7.7M in 2020 to $11.3M in 2026, up about 47% in six years.")}</p>`;
   // 操作盤の表示同期
   $("mw").value = state.mw; $("mwRange").value = toSlider(state.mw);
   document.querySelectorAll("#presets .chip").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.v===state.mw));
@@ -501,8 +551,31 @@ function render(){
 }
 
 // 初期化
-$("region").innerHTML = REGIONS.map(r=>`<option value="${r.id}">${r.name}</option>`).join("");
-$("gpu").innerHTML = GPUS.map(g=>`<option value="${g.id}">${g.name}（${g.gen.split(" ／ ")[0]}）</option>`).join("");
+function renderOptions(){
+  $("region").innerHTML = REGIONS.map(r=>`<option value="${r.id}">${tr(r,"name")}</option>`).join("");
+  $("gpu").innerHTML = GPUS.map(g=>{ const gen=g.gen.split(" ／ ")[0]; return `<option value="${g.id}">${g.name}${L("（"+gen+"）"," ("+gen+")")}</option>`; }).join("");
+  $("region").value = state.region;
+}
+// 固定の文言は HTML の日本語が原本。英語は各要素の data-en（読み上げ用は data-en-label）
+const TITLE_JA = document.title;
+function setLang(v, remember){
+  lang = v==="en" ? "en" : "ja";
+  document.documentElement.lang = lang;
+  document.title = L(TITLE_JA,"AI Data Center Cost Simulator");
+  document.querySelectorAll("[data-en]").forEach(el=>{ if(el.dataset.ja===undefined) el.dataset.ja = el.textContent; el.textContent = L(el.dataset.ja,el.dataset.en); });
+  document.querySelectorAll("[data-en-label]").forEach(el=>{ if(el.dataset.jaLabel===undefined) el.dataset.jaLabel = el.getAttribute("aria-label"); el.setAttribute("aria-label", L(el.dataset.jaLabel,el.dataset.enLabel)); });
+  $("lang").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===lang));
+  if(remember){ try{ localStorage.setItem("dc-lang",lang); }catch(e){} try{ history.replaceState(null,"","#"+lang); }catch(e){} }
+  renderOptions(); render();
+}
+function firstLang(){
+  const h = location.hash.slice(1);
+  if(h==="en"||h==="ja") return h;
+  try{ const v=localStorage.getItem("dc-lang"); if(v) return v; }catch(e){}
+  return (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
+}
+$("lang").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) setLang(b.dataset.v,true); });
+window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if(h==="en"||h==="ja") setLang(h); });
 $("presets").innerHTML = PRESETS.map(v=>`<button type="button" class="chip" data-v="${v}">${v>=1000?v/1000+"GW":v+"MW"}</button>`).join("");
 $("presets").addEventListener("click", e=>{ const b=e.target.closest(".chip"); if(b){state.mw=+b.dataset.v; render();} });
 $("mw").addEventListener("input", e=>{ const v=+e.target.value; if(v>0){state.mw=Math.min(v,10000); render();} });
@@ -524,7 +597,7 @@ $("jpCases").addEventListener("click", e=>{
 });
 $("gpuTable").addEventListener("click", pickRow);
 $("gpuTable").addEventListener("keydown", e=>{ if(e.key==="Enter") pickRow(e); });
-render();
+setLang(firstLang());
 </script>
 </body>
 </html>
