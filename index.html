@@ -133,6 +133,14 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .track i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--seg1)}
 .track i.amb{background:var(--seg2)}
 .track b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px}
+.warnbox{border:1px solid var(--seg2);font-weight:600}
+.warnbox[hidden]{display:none}
+.sharerow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.shareurl{flex:1 1 100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.shareurl[hidden]{display:none}
+.sharerow .chip{min-height:44px}
+.mbar{display:none}
+@media (max-width:860px){.mbar.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:left}.mbar b{font-size:17px}}
 .notice{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--panel)}
 .notice strong{color:var(--ink)}
 .site-foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
@@ -140,6 +148,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 </style>
 </head>
 <body>
+<button type="button" class="mbar" id="mbar"><span data-en="Total investment">総投資額</span><b class="num" id="mbarV">—</b><span data-en="See breakdown ↓">内訳を見る ↓</span></button>
 <div class="wrap">
   <header>
     <div class="head-top">
@@ -185,6 +194,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <label class="label" for="gpu" data-en="GPU">搭載するGPU</label>
         <select id="gpu"></select>
         <span class="hint" id="gpuHint"></span>
+        <p class="note warnbox" id="coolWarn" role="status" hidden data-en="NVL72 racks are designed for liquid cooling. Placing them in an air-cooled building takes extra cooling equipment, and the total shown does not include that cost. To stay with air cooling, choose an air-cooled HGX server or RTX PRO 6000.">NVL72 は液冷が前提のラックです。空冷の建屋に置くには追加の冷却設備が要り、その費用は総額に入っていません。空冷のまま使うなら、HGX の空冷サーバーか RTX PRO 6000 を選んでください。</p>
       </div>
       <div class="field">
         <label class="label" for="fx" data-en="Exchange rate (yen per US dollar)">為替（円／ドル）</label>
@@ -223,6 +233,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <div class="kpi"><span class="k" data-en="Fixed cost per year">年間の固定費</span><span class="v" id="kYear">—</span><span class="s" data-en="GPUs over 5 years + electricity">GPU5年償却＋電気代</span></div>
       </div>
       <p class="note" id="insight"></p>
+      <div class="sharerow"><button type="button" class="chip" id="shareBtn" data-en="Copy a link to these settings">この条件のリンクをコピー</button><span class="hint" id="shareMsg" role="status"></span><input id="shareUrl" class="shareurl" type="text" readonly hidden aria-label="この条件のリンク" data-en-label="Link to these settings"></div>
     </div>
   </div>
 
@@ -341,7 +352,7 @@ tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   <p class="notice"><strong data-en="Please note">ご利用にあたって</strong>　<span data-en="This tool gives rough estimates based on public estimates, news reports and company documents. Actual costs vary greatly with land, power contracts, procurement terms, exchange rates and other factors. It is not a substitute for investment advice or a formal quote. Figures reflect public information available on the price date (December 12, 2026) and do not include later price changes.">本ツールは、公開されている推計値・報道・企業資料をもとにした概算です。実際の費用は、土地・電力契約・調達条件・為替などで大きく変わります。投資判断や見積りの代わりにはなりません。数値は価格基準日（2026年12月12日）時点で入手できた公開情報によるもので、その後の価格改定は反映されていません。</span></p>
 
   <footer class="site-foot">
-    <span><span data-en="Created by ">作成：</span><a href="https://questvision.co.jp/" target="_blank" rel="noopener" data-en="Quest Vision Co.,Ltd.">Quest Vision株式会社</a></span>
+    <span><span data-en="Created by ">作成：</span><a href="https://questvision.co.jp/" target="_blank" rel="noopener" data-en="Quest Vision Co.,Ltd.">Quest Vision株式会社</a> ・ <a id="contactLink" href="https://questvision.co.jp/contact/" target="_blank" rel="noopener" data-en="Contact us">お問い合わせ</a></span>
     <span data-en="Last updated 2026-12-13">最終更新 2026-12-13</span>
   </footer>
 </div>
@@ -493,6 +504,9 @@ function render(){
   $("kTrain").textContent = L("GPT-4の","")+(ratio>=1 ? (ratio>=10?num(ratio):ratio.toFixed(1))+L("倍","× GPT-4") : (ratio*100).toFixed(ratio<0.1?1:0)+L("%","% of GPT-4"));
   $("kYear").textContent = money(c.yearly);
   const share = Math.round((c.gpuCost+c.net)/c.total*100);
+  $("coolWarn").hidden = !(state.ftype==="std" && /NVL72/.test(c.g.name));
+  $("mbarV").textContent = L("約","≈ ")+money(c.total);
+  $("contactLink").href = L("https://questvision.co.jp/contact/","https://questvision.co.jp/en/contact/");
   $("insight").innerHTML = lang==="en" ? `Building <b>${fmtMW(state.mw)}</b> (${state.basis==="it"?"IT capacity":"grid capacity"}) as ${tr(c.f,"name")} with ${c.g.name} in ${tr(c.r,"loc")} costs <b>about ${money(c.total)}</b> in total. GPUs and network make up <b>${share}%</b> of that, ${share>50?"so what goes inside costs more than the building itself":share<50?"so in this case the building and equipment cost more than what goes inside":"so the building and what goes inside cost about the same"}. GPUs are typically replaced after about five years, so operators usually keep the building and swap out what is inside.` : `<b>${fmtMW(state.mw)}</b>（${state.basis==="it"?"IT容量":"受電容量"}）を${c.r.name}に${c.f.name}で建て、${c.g.name}を載せると総額は<b>約${fmtJ(c.total)}</b>。そのうち<b>${share}%</b>がGPUとネットワークで、${share>50?"建物よりも中身のほうが高くつきます":share<50?"この条件では建物・設備のほうが高くつきます":"建物と中身がほぼ同じ金額です"}。GPUは5年ほどで世代交代するため、建物を使い続けながら中身を入れ替えていくのが一般的です。`;
   // 推論
   const tps = c.h100*H100_TPS*MODEL_F[state.model]*INF_LOAD;
@@ -597,6 +611,31 @@ $("jpCases").addEventListener("click", e=>{
 });
 $("gpuTable").addEventListener("click", pickRow);
 $("gpuTable").addEventListener("keydown", e=>{ if(e.key==="Enter") pickRow(e); });
+// 条件をリンクで渡す（?mw=100&b=it&r=jp&f=ai&g=gb300&fx=161&m=frontier&p=2）。知らない値は無視する
+const PAGE_URL = "https://masasaito-hue.github.io/datacenter-cost-simulator/";
+(function(){
+  const q = new URLSearchParams(location.search), has=(a,v)=>a.some(x=>x.id===v);
+  const mw=+q.get("mw"), fx=+q.get("fx");
+  if(mw>=1&&mw<=10000) state.mw=mw;
+  if(fx>=50&&fx<=400){ state.fx=fx; $("fx").value=fx; }
+  const tk=+q.get("p"); if(tk>=0.01&&tk<=100){ state.tokPrice=tk; $("tokPrice").value=tk; }
+  if(Object.keys(MODEL_F).includes(q.get("m"))) state.model=q.get("m");
+  if(has(REGIONS,q.get("r"))) state.region=q.get("r");
+  if(has(GPUS,q.get("g"))) state.gpu=q.get("g");
+  if(["it","grid"].includes(q.get("b"))) state.basis=q.get("b");
+  if(Object.keys(FTYPES).includes(q.get("f"))) state.ftype=q.get("f");
+  [["mwBasis",state.basis],["ftype",state.ftype],["model",state.model]].forEach(([id,v])=>$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v===v)));
+})();
+$("shareBtn").addEventListener("click", async ()=>{
+  const u = PAGE_URL+"?"+new URLSearchParams({mw:state.mw,b:state.basis,r:state.region,f:state.ftype,g:state.gpu,fx:state.fx,m:state.model,p:state.tokPrice})+"#"+lang;
+  const box=$("shareUrl"), msg=$("shareMsg");
+  try{ await navigator.clipboard.writeText(u); box.hidden=true; msg.textContent=L("コピーしました","Copied"); }
+  catch(e){ box.hidden=false; box.value=u; box.select(); msg.textContent=L("下のリンクをコピーしてください","Copy the link below"); }
+  setTimeout(()=>{ msg.textContent=""; },4000);
+});
+// スマホ：総額が画面の外にあるあいだ、下に総額を出しておく
+if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ const e=es[0]; $("mbar").classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top>0); }).observe($("totJ")); }
+$("mbar").addEventListener("click", ()=>$("totJ").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 setLang(firstLang());
 </script>
 </body>
